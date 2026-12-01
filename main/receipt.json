@@ -2,13 +2,13 @@
   "schema_version": 1,
   "repository": "vixttha/AlderVale-Pact-of-Ten",
   "source_ref": "refs/heads/main",
-  "source_commit": "3f8fc59317cca811f2958b6871737cc68e167376",
+  "source_commit": "cfee36b190a53863e91f277e41382c330f7239a9",
   "graphify_version": "0.9.109",
   "extraction": "code-only",
-  "graph_sha256": "7219720cf7b02ee50c6b7242eb33230b806ee40da74a0a8cf793b93132431c60",
-  "nodes": 1395,
-  "edges": 3499,
+  "graph_sha256": "cfbbd79502ed3750fb6d3516d7484fcabfa08c3cd8c9120b94283fba10cc9d05",
+  "nodes": 1408,
+  "edges": 3551,
   "mcp_verified": true,
   "mcp_source_lookup": "src/App.tsx",
-  "workflow_run": "https://github.com/vixttha/AlderVale-Pact-of-Ten/actions/runs/45400372174"
+  "workflow_run": "https://github.com/vixttha/AlderVale-Pact-of-Ten/actions/runs/46580241737"
 }
