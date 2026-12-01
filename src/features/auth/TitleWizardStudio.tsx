@@ -39,6 +39,7 @@ interface TitleWizardStudioProps {
     wizardName: string;
     wizards: { id: string; name: string }[];
     busy: boolean;
+    entryPending: boolean;
     error: string | null;
     onSelectWizard: (wizardId: string) => void;
     onImport: () => void;
@@ -270,6 +271,7 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
                     <select
                       className="mt-1 block rounded-lg border border-[#d7c7a9]/30 bg-[#182033] px-2 py-1 text-sm text-[#fffaf0]"
                       value={guestImport.wizardId}
+                      disabled={guestImport.busy || guestImport.entryPending}
                       onChange={(event) => guestImport.onSelectWizard(event.target.value)}
                     >
                       {guestImport.wizards.map((wizard) => (
@@ -282,7 +284,7 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
                 <button
                   type="button"
                   onClick={guestImport.onImport}
-                  disabled={guestImport.busy}
+                  disabled={guestImport.busy || guestImport.entryPending}
                   className="mt-3 rounded-lg bg-[#f4c98b] px-3 py-1.5 font-bold text-[#241b16] disabled:opacity-60"
                 >
                   {guestImport.busy ? 'Bringing rewards online…' : 'Bring guest rewards online'}

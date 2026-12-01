@@ -96,6 +96,8 @@ export function App() {
   const [guestImportBusy, setGuestImportBusy] = useState(false);
   const [guestImportError, setGuestImportError] = useState<string | null>(null);
   const [guestImportComplete, setGuestImportComplete] = useState<string | null>(null);
+  const [worldEntryBusy, setWorldEntryBusy] = useState(false);
+  const worldEntryPending = useRef(false);
   const [failedGuestRealms, setFailedGuestRealms] = useState<RealmId[]>([]);
   const pendingGuestProgress = useRef(new Map<RealmId, GuestProgressUpdate[]>());
   const scheduledGuestSaves = useRef(new Set<RealmId>());
@@ -387,7 +389,7 @@ export function App() {
   }, [activeWizard, equippedGear, fbUser, showToast, wallet, walletScope]);
 
   const importGuestProgress = async (wizard: WizardDocument) => {
-    if (!fbUser || guestImportBusy || auth.currentUser?.uid !== fbUser.uid) return;
+    if (!fbUser || guestImportBusy || worldEntryPending.current || auth.currentUser?.uid !== fbUser.uid) return;
     const version = realmLoad.current;
     const guest = readGuestProgress(wizard.realmId).account;
     setGuestImportBusy(true);
@@ -398,11 +400,10 @@ export function App() {
         claimedTermTiers: guest.claimedTermTiers,
         sharedVault: guest.sharedVault,
       });
-      if (auth.currentUser?.uid !== fbUser.uid) return;
-      setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
-      if (version !== realmLoad.current) return;
+      if (auth.currentUser?.uid !== fbUser.uid || version !== realmLoad.current) return;
       setRealmAccount(result.account);
       setWizards((list) => list.map((saved) => saved.id === result.wizard.id ? result.wizard : saved));
+      setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
       showToast(result.imported
         ? `Guest Term rewards and the Shared Vault are now on ${result.wizard.name}. The guest save remains on this device.`
         : `Those guest rewards are already on ${result.wizard.name}. The guest save remains on this device.`);
@@ -492,6 +493,8 @@ export function App() {
 
   const enterWorld = async (wiz: WizardDocument, prepared?: { pet: OwnedCreature; dorm: SanctuaryState }) => {
     const entry = ++worldEntry.current;
+    worldEntryPending.current = true;
+    setWorldEntryBusy(true);
     academyAudio.unlock();
     try {
       let loadedPets: OwnedCreature[];
@@ -540,6 +543,11 @@ export function App() {
       else setActiveWizard(wiz);
     } catch {
       showToast('Could not load this wizard’s save. Please try again.');
+    } finally {
+      if (worldEntry.current === entry) {
+        worldEntryPending.current = false;
+        setWorldEntryBusy(false);
+      }
     }
   };
 
@@ -1095,6 +1103,7 @@ export function App() {
             wizardName: guestImport.wizard.name,
             wizards: wizards.map((wizard) => ({ id: wizard.id, name: wizard.name })),
             busy: guestImportBusy,
+            entryPending: worldEntryBusy,
             error: guestImportError,
             onSelectWizard: setGuestImportWizardId,
             onImport: () => void importGuestProgress(guestImport.wizard),
