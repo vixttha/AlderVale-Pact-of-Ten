@@ -252,8 +252,9 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
               {wizards.length < 3 && (
                 <button
                   type="button"
+                  disabled={guestImport?.busy || guestImport?.entryPending}
                   onClick={() => setCreating(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#38a3a5] px-4 py-2 text-xs font-bold text-white hover:bg-[#44b8ba]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#38a3a5] px-4 py-2 text-xs font-bold text-white hover:bg-[#44b8ba] disabled:opacity-60"
                 >
                   <Plus className="h-4 w-4" /> Enroll New Wizard
                 </button>

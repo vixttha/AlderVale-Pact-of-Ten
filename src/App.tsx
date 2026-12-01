@@ -98,6 +98,7 @@ export function App() {
   const [guestImportComplete, setGuestImportComplete] = useState<string | null>(null);
   const [worldEntryBusy, setWorldEntryBusy] = useState(false);
   const worldEntryPending = useRef(false);
+  const guestImportPending = useRef(false);
   const [failedGuestRealms, setFailedGuestRealms] = useState<RealmId[]>([]);
   const pendingGuestProgress = useRef(new Map<RealmId, GuestProgressUpdate[]>());
   const scheduledGuestSaves = useRef(new Set<RealmId>());
@@ -276,6 +277,8 @@ export function App() {
       if (uid !== previousUser.current) {
         previousUser.current = uid;
         ++worldEntry.current;
+        worldEntryPending.current = false;
+        setWorldEntryBusy(false);
         setActiveWizard(null);
         setLiveDuelState(null);
         setOverlay({ type: 'none' });
@@ -389,9 +392,10 @@ export function App() {
   }, [activeWizard, equippedGear, fbUser, showToast, wallet, walletScope]);
 
   const importGuestProgress = async (wizard: WizardDocument) => {
-    if (!fbUser || guestImportBusy || worldEntryPending.current || auth.currentUser?.uid !== fbUser.uid) return;
+    if (!fbUser || guestImportBusy || guestImportPending.current || worldEntryPending.current || wizardCreation.current || auth.currentUser?.uid !== fbUser.uid) return;
     const version = realmLoad.current;
     const guest = readGuestProgress(wizard.realmId).account;
+    guestImportPending.current = true;
     setGuestImportBusy(true);
     setGuestImportError(null);
     try {
@@ -412,6 +416,7 @@ export function App() {
         setGuestImportError(error instanceof Error ? error.message : 'Guest progress could not be imported.');
       }
     } finally {
+      guestImportPending.current = false;
       setGuestImportBusy(false);
     }
   };
@@ -582,7 +587,7 @@ export function App() {
   };
 
   const handleCreateWizard = async (wiz: WizardDocument): Promise<boolean> => {
-    if (wizardCreation.current || !realmReady || wizards.length >= 3) return false;
+    if (wizardCreation.current || guestImportPending.current || !realmReady || wizards.length >= 3) return false;
     const version = realmLoad.current;
     wizardCreation.current = true;
     setEnrollmentError(null);
