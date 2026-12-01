@@ -410,7 +410,7 @@ export function App() {
       setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
       showToast(result.imported
         ? `Guest Term rewards and the Shared Vault are now on ${result.wizard.name}. The guest save remains on this device.`
-        : `Those guest rewards are already on ${result.wizard.name}. The guest save remains on this device.`);
+        : 'Those guest rewards were already brought online. The guest save remains on this device.');
     } catch (error) {
       if (version === realmLoad.current) {
         setGuestImportError(error instanceof Error ? error.message : 'Guest progress could not be imported.');
