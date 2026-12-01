@@ -319,8 +319,9 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
                   </div>
                   <button
                     type="button"
+                    disabled={guestImport?.busy}
                     onClick={() => onEnterWorld(w)}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f4c98b] px-4 py-2.5 text-sm font-bold text-[#241b16] hover:bg-[#ffd9a3]"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f4c98b] px-4 py-2.5 text-sm font-bold text-[#241b16] hover:bg-[#ffd9a3] disabled:opacity-60"
                   >
                     Enter Aldervale <ArrowRight className="h-4 w-4" />
                   </button>

@@ -388,7 +388,8 @@ export function App() {
 
   const importGuestProgress = async (wizard: WizardDocument) => {
     if (!fbUser || guestImportBusy || auth.currentUser?.uid !== fbUser.uid) return;
-    const guest = loadGuestRealm(wizard.realmId).account;
+    const version = realmLoad.current;
+    const guest = readGuestProgress(wizard.realmId).account;
     setGuestImportBusy(true);
     setGuestImportError(null);
     try {
@@ -398,14 +399,17 @@ export function App() {
         sharedVault: guest.sharedVault,
       });
       if (auth.currentUser?.uid !== fbUser.uid) return;
+      setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
+      if (version !== realmLoad.current) return;
       setRealmAccount(result.account);
       setWizards((list) => list.map((saved) => saved.id === result.wizard.id ? result.wizard : saved));
-      setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
       showToast(result.imported
         ? `Guest Term rewards and the Shared Vault are now on ${result.wizard.name}. The guest save remains on this device.`
         : `Those guest rewards are already on ${result.wizard.name}. The guest save remains on this device.`);
     } catch (error) {
-      setGuestImportError(error instanceof Error ? error.message : 'Guest progress could not be imported.');
+      if (version === realmLoad.current) {
+        setGuestImportError(error instanceof Error ? error.message : 'Guest progress could not be imported.');
+      }
     } finally {
       setGuestImportBusy(false);
     }
@@ -1054,7 +1058,7 @@ export function App() {
 
   const guestImport = (() => {
     if (!fbUser || guestImportComplete === `${fbUser.uid}:${selectedRealm}` || wizards.length === 0) return null;
-    const guest = loadGuestRealm(selectedRealm).account;
+    const guest = readGuestProgress(selectedRealm).account;
     if (!guestAccountNeedsOnlineImport(guest)) return null;
     const wizard = wizards.find((entry) => entry.id === guestImportWizardId) ?? wizards[0];
     return { guest, wizard };
@@ -1076,7 +1080,10 @@ export function App() {
             setEnrollmentError(null);
             setSelectedRealm(realm);
           }}
-          onEnterWorld={(w) => void enterWorld(w)}
+          onEnterWorld={(w) => {
+            if (guestImportBusy) return;
+            void enterWorld(w);
+          }}
           legacyWizards={legacyWizards}
           onCopyLegacy={(w) => void copyLegacyToGuest(w)}
           onCreateWizard={handleCreateWizard}
