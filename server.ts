@@ -8,7 +8,7 @@ import { verifyFirebaseBearerToken } from './server/authVerify.ts';
 import { resourceStore } from './server/authzStore.ts';
 import { generateArchivistAdvice, type StrategizeRequest } from './server/lecternAi.ts';
 import { attachAldervaleWebSocketServer } from './server/wsHub.ts';
-import { advanceSolo, claimServerTerm, finishSolo, readProgressionRealm, readServerTerm, startSolo } from './server/soloProgress.ts';
+import { advanceSolo, claimServerTerm, finishSolo, importGuestAccount, readProgressionRealm, readServerTerm, startSolo } from './server/soloProgress.ts';
 import { applyGameplayAction } from './server/gameplayActions.ts';
 import { enrollWizard } from './server/wizardEnrollment.ts';
 import type { RealmId } from './shared/realms.ts';
@@ -81,6 +81,10 @@ export async function createAldervaleApp({
   }));
   app.post('/api/progression/:realmId/term', realmRoute(async (req, res, realm) => {
     res.json(await claimServerTerm(await requireAccount(req), realm, req.body?.wizardId, req.body?.tier));
+  }));
+  app.post('/api/progression/:realmId/import-guest-account', realmRoute(async (req, res, realm) => {
+    const body = req.body ?? {};
+    res.json(await importGuestAccount(await requireAccount(req), realm, body.wizardId, body));
   }));
   app.post('/api/progression/:realmId/solo/:action(start|round|enchant|finish)', realmRoute(async (req, res, realm) => {
     const uid = await requireAccount(req);

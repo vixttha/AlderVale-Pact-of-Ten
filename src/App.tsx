@@ -48,7 +48,8 @@ import {
   type RealmAccountState,
   type SanctuaryState,
 } from './lib/storage.ts';
-import { claimCloudTerm, cloudSolo, enrollCloudWizard, loadProgressionRealm, submitGameplayAction, type CloudSoloSettlement } from './lib/cloudProgression.ts';
+import { claimCloudTerm, cloudSolo, enrollCloudWizard, importGuestAccountOnline, loadProgressionRealm, submitGameplayAction, type CloudSoloSettlement } from './lib/cloudProgression.ts';
+import { guestAccountNeedsOnlineImport } from '../server/guestAccountImport.ts';
 import { ElementCrest } from './lib/elementIcons.tsx';
 import { TitleWizardStudio } from './features/auth/TitleWizardStudio.tsx';
 import { WorldViewport } from './engine/worldViewport.tsx';
@@ -91,6 +92,13 @@ export function App() {
 
   const [toast, setToast] = useState<string | null>(null);
   const [enrollmentError, setEnrollmentError] = useState<string | null>(null);
+  const [guestImportWizardId, setGuestImportWizardId] = useState<string | null>(null);
+  const [guestImportBusy, setGuestImportBusy] = useState(false);
+  const [guestImportError, setGuestImportError] = useState<string | null>(null);
+  const [guestImportComplete, setGuestImportComplete] = useState<string | null>(null);
+  const [worldEntryBusy, setWorldEntryBusy] = useState(false);
+  const worldEntryPending = useRef(false);
+  const guestImportPending = useRef(false);
   const [failedGuestRealms, setFailedGuestRealms] = useState<RealmId[]>([]);
   const pendingGuestProgress = useRef(new Map<RealmId, GuestProgressUpdate[]>());
   const scheduledGuestSaves = useRef(new Set<RealmId>());
@@ -269,6 +277,8 @@ export function App() {
       if (uid !== previousUser.current) {
         previousUser.current = uid;
         ++worldEntry.current;
+        worldEntryPending.current = false;
+        setWorldEntryBusy(false);
         setActiveWizard(null);
         setLiveDuelState(null);
         setOverlay({ type: 'none' });
@@ -291,6 +301,10 @@ export function App() {
       unsub();
     };
   }, [selectedRealm, loadRealmData, showToast]);
+
+  useEffect(() => {
+    setGuestImportError(null);
+  }, [selectedRealm, fbUser?.uid]);
 
   const persistWizard = useCallback(
     (next: WizardDocument, pets: OwnedCreature[] = [], account?: RealmAccountState, updatedPets: OwnedCreature[] = []) => {
@@ -377,6 +391,36 @@ export function App() {
     });
   }, [activeWizard, equippedGear, fbUser, showToast, wallet, walletScope]);
 
+  const importGuestProgress = async (wizard: WizardDocument) => {
+    if (!fbUser || guestImportBusy || guestImportPending.current || worldEntryPending.current || wizardCreation.current || auth.currentUser?.uid !== fbUser.uid) return;
+    const version = realmLoad.current;
+    const guest = readGuestProgress(wizard.realmId).account;
+    guestImportPending.current = true;
+    setGuestImportBusy(true);
+    setGuestImportError(null);
+    try {
+      const result = await importGuestAccountOnline(wizard, {
+        termXp: guest.termXp,
+        claimedTermTiers: guest.claimedTermTiers,
+        sharedVault: guest.sharedVault,
+      });
+      if (auth.currentUser?.uid !== fbUser.uid || version !== realmLoad.current) return;
+      setRealmAccount(result.account);
+      setWizards((list) => list.map((saved) => saved.id === result.wizard.id ? result.wizard : saved));
+      setGuestImportComplete(`${fbUser.uid}:${wizard.realmId}`);
+      showToast(result.imported
+        ? `Guest Term rewards and the Shared Vault are now on ${result.wizard.name}. The guest save remains on this device.`
+        : 'Those guest rewards were already brought online. The guest save remains on this device.');
+    } catch (error) {
+      if (version === realmLoad.current) {
+        setGuestImportError(error instanceof Error ? error.message : 'Guest progress could not be imported.');
+      }
+    } finally {
+      guestImportPending.current = false;
+      setGuestImportBusy(false);
+    }
+  };
+
   const claimTermTier = async (tier: number) => {
     if (!activeWizard) throw new Error('Open a wizard first.');
     const wizard = activeWizard;
@@ -454,6 +498,8 @@ export function App() {
 
   const enterWorld = async (wiz: WizardDocument, prepared?: { pet: OwnedCreature; dorm: SanctuaryState }) => {
     const entry = ++worldEntry.current;
+    worldEntryPending.current = true;
+    setWorldEntryBusy(true);
     academyAudio.unlock();
     try {
       let loadedPets: OwnedCreature[];
@@ -502,6 +548,11 @@ export function App() {
       else setActiveWizard(wiz);
     } catch {
       showToast('Could not load this wizard’s save. Please try again.');
+    } finally {
+      if (worldEntry.current === entry) {
+        worldEntryPending.current = false;
+        setWorldEntryBusy(false);
+      }
     }
   };
 
@@ -536,7 +587,7 @@ export function App() {
   };
 
   const handleCreateWizard = async (wiz: WizardDocument): Promise<boolean> => {
-    if (wizardCreation.current || !realmReady || wizards.length >= 3) return false;
+    if (wizardCreation.current || guestImportPending.current || !realmReady || wizards.length >= 3) return false;
     const version = realmLoad.current;
     wizardCreation.current = true;
     setEnrollmentError(null);
@@ -1018,6 +1069,14 @@ export function App() {
     </div>
   );
 
+  const guestImport = (() => {
+    if (!fbUser || guestImportComplete === `${fbUser.uid}:${selectedRealm}` || wizards.length === 0) return null;
+    const guest = readGuestProgress(selectedRealm).account;
+    if (!guestAccountNeedsOnlineImport(guest)) return null;
+    const wizard = wizards.find((entry) => entry.id === guestImportWizardId) ?? wizards[0];
+    return { guest, wizard };
+  })();
+
   if (!activeWizard) {
     return (
       <>
@@ -1034,13 +1093,26 @@ export function App() {
             setEnrollmentError(null);
             setSelectedRealm(realm);
           }}
-          onEnterWorld={(w) => void enterWorld(w)}
+          onEnterWorld={(w) => {
+            if (guestImportBusy) return;
+            void enterWorld(w);
+          }}
           legacyWizards={legacyWizards}
           onCopyLegacy={(w) => void copyLegacyToGuest(w)}
           onCreateWizard={handleCreateWizard}
           notice={toast}
           enrollmentError={enrollmentError}
           realmReady={realmReady}
+          guestImport={guestImport ? {
+            wizardId: guestImport.wizard.id,
+            wizardName: guestImport.wizard.name,
+            wizards: wizards.map((wizard) => ({ id: wizard.id, name: wizard.name })),
+            busy: guestImportBusy,
+            entryPending: worldEntryBusy,
+            error: guestImportError,
+            onSelectWizard: setGuestImportWizardId,
+            onImport: () => void importGuestProgress(guestImport.wizard),
+          } : null}
         />
       </>
     );

@@ -11,6 +11,7 @@ import { soloVictoryRewards } from '../shared/soloRewards.ts';
 import type { OwnedCreature, RealmAccountState } from '../src/lib/storage.ts';
 import { cloudDb } from './cloud.ts';
 import { duelView, readDuelAction } from './duelView.ts';
+import { GuestAccountImportError, MAX_SHARED_VAULT, readGuestAccountImport } from './guestAccountImport.ts';
 import { isDocumentId, RequestError } from './market.ts';
 
 import {
@@ -216,6 +217,59 @@ export async function finishSolo(uid: string, realm: RealmId, wizardId: unknown,
     tx.update(ref, { settled: true });
     tx.create(receipt, { notice: result.notice, settledAt: FieldValue.serverTimestamp() });
     return { wizard: result.wizard, account: result.account, creatures: result.creatures, notice: result.notice };
+  });
+}
+
+export async function importGuestAccount(uid: string, realm: RealmId, wizardId: unknown, body: unknown) {
+  ensureWizardId(wizardId);
+  let imported;
+  try {
+    imported = readGuestAccountImport(body);
+  } catch (error) {
+    if (error instanceof GuestAccountImportError) throw new RequestError(error.status, error.message);
+    throw error;
+  }
+  const receiptRef = realmPath(realm).collection('guestAccountImports').doc(uid);
+  return cloudDb.runTransaction(async (tx) => {
+    const [wizard, accountSnap, termSnap, legacySnap, receiptSnap] = await Promise.all([
+      ownedProgressionWizard(uid, wizardId, realm, tx),
+      tx.get(trustedRealmRef(uid, realm)),
+      tx.get(serverTermRef(uid, realm)),
+      tx.get(legacyRealmRef(uid, realm)),
+      tx.get(receiptRef),
+    ]);
+    if (!accountSnap.exists) throw new RequestError(409, 'Reopen this realm before importing guest progress.');
+    const progress = termProgress(termSnap.data(), legacySnap.get('claimedTermTiers'));
+    const realmState = { ...accountSnap.data(), ...termView(progress) } as RealmAccountState;
+    if (receiptSnap.exists) return { account: realmState, wizard, imported: false };
+
+    const alreadyClaimed = new Set(realmState.claimedTermTiers);
+    let updated = wizard;
+    for (const tierId of imported.claimedTermTiers) {
+      if (alreadyClaimed.has(tierId)) continue;
+      const tier = TERM_REWARD_TRACK.find((entry) => entry.tier === tierId);
+      if (!tier) throw new RequestError(400, 'A guest Term reward could not be imported.');
+      updated = applyTermReward(updated, tier);
+    }
+    const claimedTermTiers = [...progress.claimedTermTiers];
+    for (const tierId of imported.claimedTermTiers) {
+      if (!claimedTermTiers.includes(tierId)) claimedTermTiers.push(tierId);
+    }
+    claimedTermTiers.sort((a, b) => a - b);
+    const currentVault = Array.isArray(realmState.sharedVault) ? realmState.sharedVault.filter((id): id is string => typeof id === 'string') : [];
+    const sharedVault = [...currentVault, ...imported.sharedVault];
+    if (sharedVault.length > MAX_SHARED_VAULT) throw new RequestError(409, 'The shared vault cannot hold every imported item.');
+
+    if (updated !== wizard) writeProgressionWizard(tx, updated);
+    const nextProgress = { ...progress, termXp: Math.max(progress.termXp, imported.termXp), claimedTermTiers };
+    tx.set(serverTermRef(uid, realm), nextProgress);
+    tx.update(trustedRealmRef(uid, realm), { sharedVault, updatedAt: FieldValue.serverTimestamp() });
+    tx.create(receiptRef, { wizardId, importedAt: FieldValue.serverTimestamp() });
+    return {
+      account: { ...realmState, sharedVault, ...termView(nextProgress) },
+      wizard: updated,
+      imported: true,
+    };
   });
 }
 

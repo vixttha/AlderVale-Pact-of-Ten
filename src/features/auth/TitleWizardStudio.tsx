@@ -34,6 +34,16 @@ interface TitleWizardStudioProps {
   notice: string | null;
   enrollmentError: string | null;
   realmReady: boolean;
+  guestImport?: {
+    wizardId: string;
+    wizardName: string;
+    wizards: { id: string; name: string }[];
+    busy: boolean;
+    entryPending: boolean;
+    error: string | null;
+    onSelectWizard: (wizardId: string) => void;
+    onImport: () => void;
+  } | null;
 }
 
 const STRATA_ORDER: { id: StratumId; label: string }[] = [
@@ -59,6 +69,7 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
   notice,
   enrollmentError,
   realmReady,
+  guestImport = null,
 }) => {
   const pendingEnrollment = useRef<{ scope: string; id: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -241,13 +252,46 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
               {wizards.length < 3 && (
                 <button
                   type="button"
+                  disabled={guestImport?.busy || guestImport?.entryPending}
                   onClick={() => setCreating(true)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#38a3a5] px-4 py-2 text-xs font-bold text-white hover:bg-[#44b8ba]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#38a3a5] px-4 py-2 text-xs font-bold text-white hover:bg-[#44b8ba] disabled:opacity-60"
                 >
                   <Plus className="h-4 w-4" /> Enroll New Wizard
                 </button>
               )}
             </div>
+
+            {guestImport && (
+              <div className="mb-4 rounded-xl border border-[#f4c98b]/40 bg-[#1a2238] p-4 text-sm">
+                <p>
+                  Bring this device&apos;s guest Term rewards and Shared Vault to {guestImport.wizardName}. Your guest save stays on this device.
+                </p>
+                {guestImport.wizards.length > 1 && (
+                  <label className="mt-3 block text-xs text-[#c7d0e0]">
+                    Online wizard
+                    <select
+                      className="mt-1 block rounded-lg border border-[#d7c7a9]/30 bg-[#182033] px-2 py-1 text-sm text-[#fffaf0]"
+                      value={guestImport.wizardId}
+                      disabled={guestImport.busy || guestImport.entryPending}
+                      onChange={(event) => guestImport.onSelectWizard(event.target.value)}
+                    >
+                      {guestImport.wizards.map((wizard) => (
+                        <option key={wizard.id} value={wizard.id}>{wizard.name}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {guestImport.error && <p className="mt-2 text-[#f0a7a7]">{guestImport.error}</p>}
+                <button
+                  type="button"
+                  onClick={guestImport.onImport}
+                  disabled={guestImport.busy || guestImport.entryPending}
+                  className="mt-3 rounded-lg bg-[#f4c98b] px-3 py-1.5 font-bold text-[#241b16] disabled:opacity-60"
+                >
+                  {guestImport.busy ? 'Bringing rewards online…' : 'Bring guest rewards online'}
+                </button>
+              </div>
+            )}
 
             <div className="grid gap-4 md:grid-cols-3">
               {wizards.map((w) => (
@@ -278,8 +322,9 @@ export const TitleWizardStudio: React.FC<TitleWizardStudioProps> = ({
                   </div>
                   <button
                     type="button"
+                    disabled={guestImport?.busy}
                     onClick={() => onEnterWorld(w)}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f4c98b] px-4 py-2.5 text-sm font-bold text-[#241b16] hover:bg-[#ffd9a3]"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f4c98b] px-4 py-2.5 text-sm font-bold text-[#241b16] hover:bg-[#ffd9a3] disabled:opacity-60"
                   >
                     Enter Aldervale <ArrowRight className="h-4 w-4" />
                   </button>
