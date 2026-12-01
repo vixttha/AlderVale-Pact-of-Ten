@@ -533,3 +533,28 @@ test('signed-in movement rejects instant resource teleport and cross-zone reward
   const afterTravel = await gameplay(player, resource, randomUUID(), 409);
   assert.equal(afterTravel.error, 'Move closer to that activity.');
 });
+
+test('guest term rewards and the shared vault import once', async () => {
+  const player = await createPlayer();
+  await call(player, 'import-guest-account', {
+    wizardId: player.wizardId, termXp: 60, claimedTermTiers: [1], sharedVault: ['not-gear'],
+  }, 400);
+  const imported = await call(player, 'import-guest-account', {
+    wizardId: player.wizardId,
+    termXp: 60,
+    claimedTermTiers: [1],
+    sharedVault: ['hat_pointed_brim', 'back_scarf'],
+  });
+  assert.equal(imported.imported, true);
+  assert.equal(imported.account.termXp, 60);
+  assert.deepEqual(imported.account.claimedTermTiers, [1, 2]);
+  assert.deepEqual(imported.account.sharedVault, ['hat_pointed_brim', 'back_scarf']);
+  assert.equal(imported.wizard.currencies.florins, 340);
+  const repeat = await call(player, 'import-guest-account', {
+    wizardId: player.wizardId, termXp: 900, claimedTermTiers: [1, 5], sharedVault: ['back_scarf'],
+  });
+  assert.equal(repeat.imported, false);
+  assert.equal(repeat.account.termXp, 60);
+  assert.equal(repeat.wizard.currencies.florins, 340);
+  assert.deepEqual(repeat.account.sharedVault, ['hat_pointed_brim', 'back_scarf']);
+});

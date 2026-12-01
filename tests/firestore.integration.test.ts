@@ -182,4 +182,70 @@ describe.skipIf(!emulator)('Firestore audit repairs', () => {
     expect((await listHouses('breeze')).houses).not.toContainEqual(first);
   }, 20_000);
 
+  it('imports guest term rewards and the shared vault once', async () => {
+    const { enrollWizard } = await import('../server/wizardEnrollment.ts');
+    const { importGuestAccount } = await import('../server/soloProgress.ts');
+    const { cloudDb } = await import('../server/cloud.ts');
+    const appearance = {
+      height: 1, build: 'balanced', skinHex: '#b58368', hairStyle: 'Windblown Shag',
+      hairHex: '#453128', hairTipHex: '#453128', eyeShape: 'bright', eyeLeftHex: '#5b4d33',
+      eyeRightHex: '#5b4d33', browStyle: 'soft', marking: 'none', primaryDye: '#534679',
+      trimDye: '#ffffff', accentDye: '#b58e4b', castPose: 'scholar',
+    };
+    const enrolled = await enrollWizard('import-owner', 'breeze', {
+      id: 'import-wizard', name: 'Imported Rowan', raceId: 'human', elementId: 'ember', sculpt: appearance,
+    });
+    expect(enrolled.wizard.currencies.florins).toBe(220);
+    await assertFails(setDoc(doc(player('import-owner'), 'worldRealms/breeze/guestAccountImports/import-owner'), { wizardId: 'import-wizard' }));
+
+    const guest = {
+      termXp: 60, claimedTermTiers: [1], sharedVault: ['hat_pointed_brim', 'back_scarf'],
+    };
+    const first = await importGuestAccount('import-owner', 'breeze', 'import-wizard', guest);
+    expect(first.imported).toBe(true);
+    expect(first.account.termXp).toBe(60);
+    expect(first.account.claimedTermTiers).toEqual([1]);
+    expect(first.account.sharedVault).toEqual(['hat_pointed_brim', 'back_scarf']);
+    expect(first.wizard.currencies.florins).toBe(340);
+    expect(first.wizard.currencies.spellShards).toBe(7);
+    expect(first.wizard.wardrobe.ownedGearIds).not.toContain('hat_arcane_phones');
+
+    const repeat = await importGuestAccount('import-owner', 'breeze', 'import-wizard', {
+      termXp: 900, claimedTermTiers: [1, 5], sharedVault: ['back_scarf'],
+    });
+    expect(repeat.imported).toBe(false);
+    expect(repeat.account.termXp).toBe(60);
+    expect(repeat.account.sharedVault).toEqual(['hat_pointed_brim', 'back_scarf']);
+    expect(repeat.wizard.currencies.florins).toBe(340);
+
+    await enrollWizard('import-lower', 'horizon', {
+      id: 'import-lower-wizard', name: 'Lower Rowan', raceId: 'human', elementId: 'ember', sculpt: appearance,
+    });
+    await cloudDb.collection('worldRealms').doc('horizon').collection('termProgress').doc('import-lower').set({
+      termXp: 200, claimedTermTiers: [1], legacyCompletedTiers: [],
+    });
+    const lower = await importGuestAccount('import-lower', 'horizon', 'import-lower-wizard', {
+      termXp: 140, claimedTermTiers: [1], sharedVault: [],
+    });
+    expect(lower.imported).toBe(true);
+    expect(lower.account.termXp).toBe(200);
+    expect(lower.account.claimedTermTiers).toEqual([1]);
+    expect(lower.wizard.currencies.florins).toBe(220);
+
+    await enrollWizard('import-full', 'everpeak', {
+      id: 'import-full-wizard', name: 'Full Rowan', raceId: 'human', elementId: 'ember', sculpt: appearance,
+    });
+    const fullVault = Array.from({ length: 60 }, () => 'hat_pointed_brim');
+    await cloudDb.collection('worldRealms').doc('everpeak').collection('progressionAccounts').doc('import-full').update({
+      sharedVault: fullVault,
+    });
+    await expect(importGuestAccount('import-full', 'everpeak', 'import-full-wizard', {
+      termXp: 0, claimedTermTiers: [], sharedVault: ['back_scarf'],
+    })).rejects.toMatchObject({ status: 409 });
+    const savedVault = await cloudDb.collection('worldRealms').doc('everpeak').collection('progressionAccounts').doc('import-full').get();
+    expect(savedVault.get('sharedVault')).toEqual(fullVault);
+    const receipt = await cloudDb.collection('worldRealms').doc('everpeak').collection('guestAccountImports').doc('import-full').get();
+    expect(receipt.exists).toBe(false);
+  }, 20_000);
+
 });

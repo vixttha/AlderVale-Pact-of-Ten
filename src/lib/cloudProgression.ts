@@ -55,6 +55,23 @@ export function claimCloudTerm(wizard: WizardDocument, tier: number) {
   );
 }
 
+export function importGuestAccountOnline(
+  wizard: WizardDocument,
+  guest: Pick<RealmAccountState, 'termXp' | 'claimedTermTiers' | 'sharedVault'>,
+) {
+  return request<{ account: RealmAccountState; wizard: WizardDocument; imported: boolean }>(
+    wizard.ownerId,
+    wizard.realmId,
+    'import-guest-account',
+    {
+      wizardId: wizard.id,
+      termXp: guest.termXp,
+      claimedTermTiers: guest.claimedTermTiers,
+      sharedVault: guest.sharedVault,
+    },
+  );
+}
+
 export function enrollCloudWizard(uid: string, wizard: WizardDocument) {
   const { id, name, raceId, beastClan, elementId, sculpt } = wizard;
   return request<{ account: RealmAccountState; wizard: WizardDocument }>(
