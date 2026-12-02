@@ -1,7 +1,3 @@
-# Current handoff
+# AlderVale GameBlueprint handoff
 
-Template v0.0.1 foundation. No adopter records, active assignments or approved dashboard implementation. The owner requested a fresh GameBlueprint template using BNAI Layers 1–3; this setup alone does not authorize future work. Intended product: reusable interactive game flow and narrative/UI/gameplay mapping dashboard.
-
-Future work, only if separately authorized: define portable map schema and dashboard boundaries, preserve the existing adopter prototype separately, and establish tests before claiming interactive behavior. Preserve this template independently of individual game projects. Do not duplicate an existing planning assignment.
-
-Read the manifest for reference and baseline pins. Review exact branch state and evidence before resuming.
+Owner authorized a separate adopter workspace and mapping the current design. Template v0.0.1; Layers 1–3 only. Open dashboard/index.html; detailed opening map retained in dashboard/archive. State/blueprint.json is the source for the master map and register. Preserve all records and design status. Expand one detailed action map at a time under owner scope. No gameplay, engine, licensing, merge or release authority. No private lore or planning content in public files. Milestone fit unverified. Runtime/browser validation pending.

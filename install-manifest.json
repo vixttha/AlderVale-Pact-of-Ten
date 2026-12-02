@@ -2,13 +2,14 @@
   "schema_version": 1,
   "product": "GameBlueprint",
   "version": "v0.0.1",
-  "kind": "template-foundation",
+  "kind": "adopter",
   "workspace": {
     "repository": "vixttha/AlderVale-Pact-of-Ten",
-    "branch": "GameBlueprint",
+    "branch": "AlderVale-GameBlueprint",
     "source_baseline": "cfee36b190a53863e91f277e41382c330f7239a9",
-    "tree_strategy": "fresh-tree-existing-parent",
-    "adopter": null
+    "tree_strategy": "dedicated-template-derived",
+    "adopter": "AlderVale",
+    "template_revision": "43ed003251003f7e4e1ded367aeb9fa59c62dd0c"
   },
   "reference": {
     "name": "BNAI",
@@ -28,17 +29,19 @@
     "state": "state/records.json",
     "handoff": "state/HANDOFF.md",
     "checks": "tests/README.md",
-    "evidence": "evidence/bootstrap.md"
+    "evidence": "evidence/bootstrap.md",
+    "dashboard": "dashboard/index.html",
+    "domain_records": "state/blueprint.json"
   },
   "capabilities": {
     "planning": "guidance-only",
-    "dashboard": "not-implemented",
+    "dashboard": "planning-map-r1",
     "cli": false,
     "mcp": false,
     "host_plugin_registered": false
   },
-  "activation": "not-activated",
-  "qualification": "not-qualified",
+  "activation": "authorized planning use",
+  "qualification": "static inventory inspected; runtime not qualified",
   "license": "distribution-license-undecided",
   "additional_spending_authorized": false
 }

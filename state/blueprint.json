@@ -1,0 +1,3322 @@
+{
+  "schema": 1,
+  "project": "AlderVale: Pact of Ten",
+  "revision": "AV-GBA-MAP-001 R1",
+  "status": "Planning visualization; master design frozen, detailed flows proposed",
+  "decisions": [
+    [
+      "GENRE",
+      "Hybrid fantasy MMORPG",
+      "Multiple viable player lifestyles in a shared fantasy world."
+    ],
+    [
+      "01",
+      "D — Hybrid storytelling",
+      "Consistent mythology, discoverable ancient history, optional authored arcs and unique emergent civilization/player histories."
+    ],
+    [
+      "02",
+      "D — Complete origin system",
+      "Race, cultural background, homeland, affinity, personal origins; Academy optional; no permanent class lock."
+    ],
+    [
+      "03",
+      "D — Modular hybrid world",
+      "Continents, islands, subterranean civilizations, magical/hidden realms, instances and coherent expansions."
+    ],
+    [
+      "04",
+      "Replaceable combat plugin environment",
+      "Experiment with alternatives; tactical interval first, others possible."
+    ],
+    [
+      "04.1",
+      "D — Configurable hybrid timing",
+      "Default ten-second live intervals, ready-based tactical pause, maximum multiplayer timer, configurable solo and specialized profiles."
+    ],
+    [
+      "04.2",
+      "D — Intelligent configurable execution",
+      "Manual, automatic, conditional and coordinated orders; player aiming and creature AI execution within compatibility limits."
+    ],
+    [
+      "04.3",
+      "D — Modular intelligent deck system",
+      "Configurable deck sections and drawing, individual creature abilities, shared tactical cards; permanent learned abilities separate from hand/loadout."
+    ],
+    [
+      "04.4",
+      "D — Complete individual development",
+      "Modular personal/species skill trees, individual training, ability modification, discovery and compatible combinations."
+    ],
+    [
+      "04.5",
+      "D — Complete adaptive command system",
+      "Weighted deployment capacity, command mastery, individual requirements and specialization/encounter trade-offs."
+    ],
+    [
+      "04.6",
+      "D — Complete adaptive creature intelligence",
+      "Direct orders, autonomy, personalities, trainable intelligence, tactical preferences and cooperative behavior."
+    ],
+    [
+      "04.7",
+      "D — Complete modular arena ecosystem",
+      "Destructible and constructible objects, dynamic terrain, reactions, hazards, weather and arena-specific mechanics."
+    ],
+    [
+      "04.8",
+      "D — Modular adaptive resource system",
+      "Individual reserves, stamina, tactical energy, command capacity, recovery, cooldowns, specialized resources; plugins select compatible rules."
+    ],
+    [
+      "04.9",
+      "D — Complete adaptive spell architecture",
+      "Individual spell trees, compatible modifiers, saved variants, creature-specific abilities and meaningful costs."
+    ],
+    [
+      "04.10",
+      "D — Complete modular interaction ecosystem",
+      "Curated fusion, environmental reactions, tactical combos, cooperative casting, player discoveries and expandable bounded rules."
+    ],
+    [
+      "04.11",
+      "A",
+      "Tactical interval only initially"
+    ],
+    [
+      "04.12",
+      "A",
+      "Developer selects active combat plugin globally"
+    ],
+    [
+      "04.13",
+      "C",
+      "Carry uncast prepared abilities into next interval; exact expiry/reservation limits open"
+    ],
+    [
+      "04.14",
+      "A",
+      "Fully random card draws; incompatible-card handling still open"
+    ],
+    [
+      "04.15",
+      "D",
+      "All compatible targeting methods"
+    ],
+    [
+      "04.16",
+      "D",
+      "Modular movement and melee system"
+    ],
+    [
+      "04.17",
+      "D",
+      "Explicit action-specific pause boundary rules"
+    ],
+    [
+      "04.18",
+      "D",
+      "Configurable victory conditions"
+    ],
+    [
+      "04.19",
+      "D",
+      "Modular effects and resistance architecture"
+    ],
+    [
+      "04.20",
+      "D",
+      "Encounter-specific defeat and injury consequences"
+    ],
+    [
+      "04.21",
+      "D",
+      "Multiple competitive rulesets"
+    ],
+    [
+      "04.22",
+      "D",
+      "Benchmarks, playtests and explicit acceptance gates"
+    ],
+    [
+      "05.1",
+      "D",
+      "Multiple compatible affinity discovery paths"
+    ],
+    [
+      "05.2",
+      "D",
+      "Combined mastery development sources"
+    ],
+    [
+      "05.3",
+      "D",
+      "Configurable affinity restrictions by activity, preserving EA-001"
+    ],
+    [
+      "05.4",
+      "D",
+      "Recoverable skill choices with specialization costs"
+    ],
+    [
+      "05.5",
+      "D",
+      "Expandable curated fusion discovery system, preserving FQ-001"
+    ],
+    [
+      "05.6",
+      "D",
+      "Complete everyday magical capability system"
+    ],
+    [
+      "06.1",
+      "D",
+      "Species-appropriate acquisition methods"
+    ],
+    [
+      "06.2",
+      "D",
+      "Modular reproduction and inheritance"
+    ],
+    [
+      "06.3",
+      "D",
+      "Species rarity separate from individual potential"
+    ],
+    [
+      "06.4",
+      "D",
+      "Species-specific growth and transformation"
+    ],
+    [
+      "06.5",
+      "D",
+      "Configurable ecological and care systems"
+    ],
+    [
+      "06.6",
+      "D",
+      "Persistent identity and history, separate relationship rules on transfer"
+    ],
+    [
+      "06.7",
+      "D",
+      "Multiple compatible housing and collection systems"
+    ],
+    [
+      "06.8",
+      "D",
+      "Configurable consequences by encounter and species"
+    ],
+    [
+      "06.9",
+      "D",
+      "Expandable ecological simulation"
+    ],
+    [
+      "07.1",
+      "D",
+      "Global development plus independent skill mastery"
+    ],
+    [
+      "07.2",
+      "D",
+      "Optional class identities derived from individual development"
+    ],
+    [
+      "07.3",
+      "D",
+      "Anatomical and cultural traits without affinity restrictions"
+    ],
+    [
+      "07.4",
+      "D",
+      "Modular equipment with capability requirements"
+    ],
+    [
+      "07.5",
+      "D",
+      "Complete modular profession development"
+    ],
+    [
+      "07.6",
+      "D",
+      "Bounded active builds and continuous horizontal development"
+    ],
+    [
+      "08.1",
+      "D",
+      "Modular shared-world architecture"
+    ],
+    [
+      "08.2",
+      "D",
+      "Configurable encounter formats with tested capacity limits"
+    ],
+    [
+      "08.3",
+      "D",
+      "Reconnection and format-specific recovery"
+    ],
+    [
+      "08.4",
+      "D",
+      "Regional and consent-based PvP rules"
+    ],
+    [
+      "08.5",
+      "D",
+      "Expandable organizations with defined permissions"
+    ],
+    [
+      "08.6",
+      "D",
+      "Multiple fair reward profiles"
+    ],
+    [
+      "08.7",
+      "D",
+      "Complete reporting, moderation and privacy architecture"
+    ],
+    [
+      "09.1",
+      "D",
+      "Modular civilization simulation"
+    ],
+    [
+      "09.2",
+      "D",
+      "Expandable legal and reputation systems"
+    ],
+    [
+      "09.3",
+      "D",
+      "Region-specific fictional NPC captivity systems with explicit boundaries"
+    ],
+    [
+      "09.4",
+      "D",
+      "Broader fictional captivity simulation subject to narrative and age-rating review"
+    ],
+    [
+      "09.5",
+      "D",
+      "Relationship-based system distinguishing consent and captivity"
+    ],
+    [
+      "09.6",
+      "D",
+      "Hybrid NPC and player economies"
+    ],
+    [
+      "09.7",
+      "D",
+      "Modular crafting and experimentation"
+    ],
+    [
+      "09.8",
+      "D",
+      "Multiple property systems with regional restrictions"
+    ],
+    [
+      "09.9",
+      "D",
+      "Complete trade integrity and anti-exploitation system"
+    ],
+    [
+      "10.1",
+      "D",
+      "Interconnected optional story arcs"
+    ],
+    [
+      "10.2",
+      "D",
+      "Separate personal, regional and permanent canon layers"
+    ],
+    [
+      "10.3",
+      "D",
+      "Modular relationships and personal histories"
+    ],
+    [
+      "10.4",
+      "D",
+      "Multiple expansion methods within canon rules"
+    ],
+    [
+      "10.5",
+      "D",
+      "Evidence-based discovery with deliberately unresolved mysteries"
+    ],
+    [
+      "10.6",
+      "D",
+      "Region and encounter-specific difficulty scaling"
+    ],
+    [
+      "11.1",
+      "D",
+      "Distinctive stylized realism"
+    ],
+    [
+      "11.2",
+      "D",
+      "Configurable camera modes"
+    ],
+    [
+      "11.3",
+      "D",
+      "Multiple synchronized tactical views"
+    ],
+    [
+      "11.4",
+      "D",
+      "Anatomy-aware customization architecture"
+    ],
+    [
+      "11.5",
+      "D",
+      "Modular animation and effects pipeline"
+    ],
+    [
+      "11.6",
+      "D",
+      "Comprehensive accessibility with competitive safeguards"
+    ],
+    [
+      "12.1",
+      "D",
+      "Evaluate all suitable engines against common requirements"
+    ],
+    [
+      "12.2",
+      "D",
+      "Desktop first, separately qualify additional platforms"
+    ],
+    [
+      "12.3",
+      "D",
+      "Requirements, licensing, benchmarks and playtest evidence"
+    ],
+    [
+      "12.4",
+      "D",
+      "Versioned combat plugin interfaces with engine-specific adapters"
+    ],
+    [
+      "12.5",
+      "D",
+      "Authoritative multiplayer architecture selected through feasibility testing"
+    ],
+    [
+      "12.6",
+      "D",
+      "Versioned portable data architecture"
+    ],
+    [
+      "12.7",
+      "D",
+      "Staged extensibility with explicit security boundaries"
+    ],
+    [
+      "13.1",
+      "D",
+      "Decide after complete reuse audit (frozen historical wording; later owner chose a new game with selective reuse)"
+    ],
+    [
+      "13.2",
+      "D",
+      "Evaluate existing systems individually; latest direction narrows immediate audit to useful candidates"
+    ],
+    [
+      "13.3",
+      "D",
+      "Versioned migration with explicit fallback if migration is pursued"
+    ],
+    [
+      "13.4",
+      "D",
+      "Decide original combat preservation/port after compatibility audit; preserve historical original"
+    ],
+    [
+      "13.5",
+      "D",
+      "Isolated prototypes followed by evidence-based integration"
+    ],
+    [
+      "13.6",
+      "D",
+      "Bounded vertical slice covering core gameplay"
+    ],
+    [
+      "14.1",
+      "D",
+      "Determine audience after reviewing mature content"
+    ],
+    [
+      "14.2",
+      "A",
+      "Zero additional spending"
+    ],
+    [
+      "14.3",
+      "D",
+      "Defer commercial model until product evaluation"
+    ],
+    [
+      "14.4",
+      "D",
+      "Complete staged evidence and explicit owner acceptance"
+    ],
+    [
+      "14.5",
+      "D",
+      "Dependency-driven milestones with isolated experiments"
+    ],
+    [
+      "14.6",
+      "D",
+      "Progressive freezes with explicit unresolved decisions"
+    ],
+    [
+      "15.01",
+      "Exploration",
+      "Complete modular traversal: walking, climbing, swimming, mounts, flight and magical traversal based on capabilities."
+    ],
+    [
+      "15.02",
+      "Education",
+      "Complete educational ecosystem: institutions, mentors, practical study, research and earned mastery."
+    ],
+    [
+      "15.03",
+      "Ecology",
+      "Adaptive ecological simulation: habitats, populations, behaviors, migration and environmental relationships."
+    ],
+    [
+      "15.04",
+      "Adventures",
+      "Modular adventure ecosystem: dungeons, expeditions, bosses, investigations, repeatable encounters."
+    ],
+    [
+      "15.05",
+      "Equipment",
+      "Individual modular items: materials, capabilities, enchantments, quality, appearance and history."
+    ],
+    [
+      "15.06",
+      "Knowledge",
+      "Persistent knowledge architecture: discovery, journals, identification, evidence and sharing."
+    ],
+    [
+      "15.07",
+      "Quests",
+      "Modular quest architecture: authored and systemic quests, alternate solutions and outcomes."
+    ],
+    [
+      "15.08",
+      "Time/environment",
+      "Configurable day-night, weather, seasons and regional phenomena."
+    ],
+    [
+      "15.09",
+      "Professions",
+      "Complete career development: independent occupations, professional mastery, employment and economic contribution."
+    ],
+    [
+      "15.10",
+      "Construction",
+      "Modular building, furnishing, workshops, sanctuaries and regional infrastructure."
+    ],
+    [
+      "15.11",
+      "Transportation",
+      "Complete network: mounts, vehicles, ships, caravans, portals, logistics."
+    ],
+    [
+      "15.12",
+      "Relationships",
+      "Individual social development: friendships, rivalries, mentors, optional age-appropriate personal relationships."
+    ],
+    [
+      "15.13",
+      "Politics",
+      "Expandable institutions, governments, diplomacy, permissions and reputation."
+    ],
+    [
+      "15.14",
+      "Justice/captivity",
+      "Regional legal simulation with conditions; fictional crime, jurisdiction, imprisonment, NPC captivity and liberation subject to separate content approval."
+    ],
+    [
+      "15.15",
+      "Medicine",
+      "Modular recoverable injury, healing, medicine and creature care; no mandatory survival chores."
+    ],
+    [
+      "15.16",
+      "Culture",
+      "Expandable cultural architecture: languages, customs, beliefs, festivals and distinct civilizations."
+    ],
+    [
+      "15.17",
+      "Recreation",
+      "Modular entertainment: minigames, sporting activities, festivals and social competitions."
+    ],
+    [
+      "15.18",
+      "Legacy",
+      "Persistent achievements, contributions, relationships and recognition without mandatory permanent character death."
+    ],
+    [
+      "15.19",
+      "Player creativity",
+      "Controlled creation ecosystem with conditions: building, arena design, customization and moderated community content; external executable mods/public sharing separately qualified."
+    ],
+    [
+      "15.20",
+      "Endgame",
+      "Continuous horizontal development: mastery, discovery, specialization and new adventures rather than endless cap increases."
+    ]
+  ],
+  "domains": [
+    [
+      "MD-01",
+      "Universe",
+      "Universe and mythology",
+      "01; 10.1–10.5; 15.06",
+      "Permanent canon, discoverable evidence, optional interconnected arcs, uncertain accounts and separate player outcomes. Preserve Pact, accepted history and mysteries."
+    ],
+    [
+      "MD-02",
+      "Universe",
+      "World and geography",
+      "03; 15.01; 15.11",
+      "Expandable geography, traversal and transportation. No fixed world size or universal access via every movement mode."
+    ],
+    [
+      "MD-03",
+      "Universe",
+      "Civilizations and culture",
+      "09.1; 15.13; 15.16",
+      "Distinct cultures, institutions, language, development and politics; no racial/elemental monopoly or morality."
+    ],
+    [
+      "MD-04",
+      "Individuals",
+      "Individual character development",
+      "02; 04.4; 07.1–07.3",
+      "Origins, races, global and individual skills, optional class identity; no permanent magical restriction by origin."
+    ],
+    [
+      "MD-05",
+      "Individuals",
+      "Magic and education",
+      "04.3; 04.9–04.10; 05.1–05.6; 15.02",
+      "Skill-derived cards, spell customization, education and research; ten elements, two equipped affinities, earned mastery and FQ-001."
+    ],
+    [
+      "MD-06",
+      "Individuals",
+      "Creature individuality",
+      "04.5–04.6; 06.1–06.8",
+      "Individual identity, levels, skills, breeding, intelligence, acquisition and transfer history; species eligibility, relationships and deployment limits."
+    ],
+    [
+      "MD-07",
+      "Simulation",
+      "Living environment",
+      "06.9; 15.03; 15.08",
+      "Habitats, populations, ecology, weather and seasons; bounded nearby detail and distant representations."
+    ],
+    [
+      "MD-08",
+      "Simulation",
+      "Economy and careers",
+      "07.5; 09.6–09.7; 09.9; 15.09",
+      "Professions, crafting, employment, markets, NPC and player commerce; transaction integrity and NPC alternatives, no real-money creature market."
+    ],
+    [
+      "MD-09",
+      "Simulation",
+      "Relationships, law and justice",
+      "09.2–09.5; 15.12; 15.14",
+      "Independent relationships, recruitment, consent, laws, reputation and mature fictional themes; sapient captivity separately reviewed, actual players never tradable."
+    ],
+    [
+      "MD-10",
+      "Gameplay",
+      "Combat plugin environment",
+      "04; 04.1–04.2; 04.7–04.8; 04.11–04.22",
+      "Replaceable rules, tactical interval first, resources, AI, arenas, targeting, movement and objectives; shared permanent data protected."
+    ],
+    [
+      "MD-11",
+      "Gameplay",
+      "Adventures and quests",
+      "10.6; 15.04; 15.07",
+      "Authored/systemic quests, dungeons, expeditions, investigations and alternate solutions; essential stories accessible without mandatory rare companions or secondary affinities."
+    ],
+    [
+      "MD-12",
+      "Gameplay",
+      "Equipment and construction",
+      "07.4; 09.8; 15.05; 15.10",
+      "Individual equipment, materials, durability, enchantments, housing and infrastructure; permanent versus temporary arena state separate."
+    ],
+    [
+      "MD-13",
+      "Gameplay",
+      "Multiplayer and social gameplay",
+      "GENRE; 08.1–08.7; 15.17",
+      "Cooperative and competitive formats, organizations, recreation, communication, moderation; authoritative state, consent-based PvP, measured limits."
+    ],
+    [
+      "MD-14",
+      "Gameplay",
+      "Long-term progression and legacy",
+      "07.6; 15.15; 15.18; 15.20",
+      "Horizontal learning, recovery, achievements and endgame; no mandatory permanent character death or repetitive survival chores."
+    ],
+    [
+      "MD-15",
+      "Technology",
+      "Engine, art and presentation",
+      "11.1–11.6; 12.1–12.6",
+      "Distinctive stylized realism, camera modes, anatomy-aware assets, accessibility and evidence-led engine choice; no engine/language/platform migration/performance target selected."
+    ],
+    [
+      "MD-16",
+      "Technology",
+      "Production and extensibility",
+      "12.7; 13.1–13.6; 14.1–14.6; 15.19",
+      "Safe extensibility, selective historical reuse/migration, isolated experiments and staged acceptance; zero spend, no automatic integration, releases or executable community mods."
+    ]
+  ],
+  "conflicts": [
+    [
+      "CF-01",
+      "Critical",
+      "Unlimited progression vs builds",
+      "Extensive knowledge; restrict active abilities, affinities, command capacity and simultaneous specialization."
+    ],
+    [
+      "CF-02",
+      "Critical",
+      "Expandable magic vs ten schools",
+      "New traditions, abilities and fusions cannot automatically become foundational damage schools."
+    ],
+    [
+      "CF-03",
+      "High",
+      "Creature command vs independence",
+      "Assign objectives/preferences; creatures retain judgment, personality and relationship boundaries."
+    ],
+    [
+      "CF-04",
+      "Critical",
+      "Sapient captivity vs voluntary covenants",
+      "Distinguish coercion, imprisonment, recruitment and bonding; Sovereigns not ordinary tradable entities."
+    ],
+    [
+      "CF-05",
+      "Critical",
+      "Random cards vs incompatible actors",
+      "Preserve initial random drawing; define unavailable/incompatible actor handling before qualification."
+    ],
+    [
+      "CF-06",
+      "High",
+      "Carryover vs hoarding",
+      "Carry uncast abilities between intervals; define finite reservation, cancellation and expiry."
+    ],
+    [
+      "CF-07",
+      "Critical",
+      "Real-time vs tactical pause",
+      "Explicit encounter phase boundaries; define movement, projectiles, effects and timers."
+    ],
+    [
+      "CF-08",
+      "Critical",
+      "Plugins vs persistence",
+      "Stable abilities and individual identities; validated compatibility before reinterpretation of entitlements."
+    ],
+    [
+      "CF-09",
+      "High",
+      "Global plugin vs encounter formats",
+      "One production plugin initially, rulesets within it; multiple active plugins require later approval."
+    ],
+    [
+      "CF-10",
+      "Critical",
+      "Dynamic arenas vs synchronization",
+      "Authoritative encounter state, finite construction/destruction and navigation budgets."
+    ],
+    [
+      "CF-11",
+      "High",
+      "Custom spells vs balance",
+      "Learned, compatible, costed combinations with meaningful counterplay."
+    ],
+    [
+      "CF-12",
+      "Critical",
+      "Creature trading vs progression bypass",
+      "Eligible progression transfers; recipient deployment and relationship constraints remain."
+    ],
+    [
+      "CF-13",
+      "High",
+      "Rarity vs superior power",
+      "Rarity describes availability, not guaranteed superiority."
+    ],
+    [
+      "CF-14",
+      "High",
+      "Ecology vs farming",
+      "Sustainable acquisition, encounter generation and population recovery; prevent unlimited extraction."
+    ],
+    [
+      "CF-15",
+      "High",
+      "Economy vs low population",
+      "NPC alternatives for essential markets/services."
+    ],
+    [
+      "CF-16",
+      "High",
+      "Emergent history vs canon",
+      "Separate authored history, regional events and individual outcomes."
+    ],
+    [
+      "CF-17",
+      "High",
+      "Multiple origins vs Academy",
+      "Academy optional; reconcile alternative paths and preserve historical quest identities."
+    ],
+    [
+      "CF-18",
+      "High",
+      "Race vs magic opportunity",
+      "Natural anatomy/capabilities without race-exclusive elements."
+    ],
+    [
+      "CF-19",
+      "High",
+      "World vs arena construction",
+      "Reuse applicable material capabilities; isolate arena destruction from permanent world changes."
+    ],
+    [
+      "CF-20",
+      "Critical",
+      "MMO scale vs $0",
+      "Prototype within verified limits; public CI is not production hosting."
+    ],
+    [
+      "CF-21",
+      "High",
+      "Engine independence vs abstraction",
+      "Select one primary engine; portability contracts do not require multiple simultaneous engines."
+    ],
+    [
+      "CF-22",
+      "High",
+      "Product breadth vs solo capacity",
+      "Bounded dependency-driven playable milestones."
+    ],
+    [
+      "CF-23",
+      "Critical",
+      "New progression vs old saves",
+      "No silent deletion/reinterpretation/entitlement; versioned migration and rollback if pursued."
+    ],
+    [
+      "CF-24",
+      "High",
+      "Creativity vs security",
+      "Controlled creation; separately qualify executable mods and public distribution."
+    ]
+  ],
+  "consolidation": [
+    [
+      "Magician, creature and profession skill trees",
+      "Universal progression model"
+    ],
+    [
+      "Spell cards, learned abilities, customized spells",
+      "Ability/loadout model"
+    ],
+    [
+      "Creature, NPC and boss intelligence",
+      "Behavioral framework with specialized profiles"
+    ],
+    [
+      "Creature, NPC and player character identity",
+      "Persistent individual identity"
+    ],
+    [
+      "Creature, item and marketplace trade",
+      "Transaction and transfer system"
+    ],
+    [
+      "Creature care, character medicine and recovery",
+      "Health and recovery"
+    ],
+    [
+      "Creature evolution, training and specialization",
+      "Individual development"
+    ],
+    [
+      "Geography, traversal, mounts and transportation",
+      "Navigation and movement"
+    ],
+    [
+      "Habitats, weather, seasons and populations",
+      "World environment"
+    ],
+    [
+      "Equipment, magical items and construction materials",
+      "Materials/capability system"
+    ],
+    [
+      "Guilds, governments, academies and professional organizations",
+      "Institutions and permissions"
+    ],
+    [
+      "Quests, discoveries, achievements and historical records",
+      "Events and progression evidence"
+    ],
+    [
+      "Friendships, bonds, recruitment and loyalty",
+      "Relationship system"
+    ],
+    [
+      "Arena objects, environmental magic and construction",
+      "Shared object capabilities with separate state boundaries"
+    ],
+    [
+      "Spell fusion, crafting combinations and reactions",
+      "Compatible interaction rules with domain-specific restrictions"
+    ]
+  ],
+  "gaps": [
+    [
+      "GAP-01",
+      "Beginner onboarding",
+      "Progressive tutorial and manageable initial abilities."
+    ],
+    [
+      "GAP-02",
+      "Character lifecycle",
+      "Creation, development, recovery, retirement, additional characters."
+    ],
+    [
+      "GAP-03",
+      "Inventory",
+      "Ownership, storage, equipment and transfer."
+    ],
+    [
+      "GAP-04",
+      "Ability compatibility",
+      "Anatomy, affinity, training and context."
+    ],
+    [
+      "GAP-05",
+      "Combat interruption",
+      "Cancellation, disconnect recovery and unresolved actions."
+    ],
+    [
+      "GAP-06",
+      "Information visibility",
+      "Define permitted tactical knowledge."
+    ],
+    [
+      "GAP-07",
+      "AI fairness",
+      "AI uses permitted knowledge, not unrestricted hidden state."
+    ],
+    [
+      "GAP-08",
+      "Economic stability",
+      "Currency sources/sinks, item supply, abuse prevention."
+    ],
+    [
+      "GAP-09",
+      "Simulation persistence",
+      "What changes when absent or servers unavailable."
+    ],
+    [
+      "GAP-10",
+      "Content versions",
+      "New content cannot silently invalidate old identities, abilities or saves."
+    ],
+    [
+      "GAP-11",
+      "Quest recoverability",
+      "Avoid permanent traps from inaccessible quests or prerequisites."
+    ],
+    [
+      "GAP-12",
+      "Noncombat advancement",
+      "Meaningful advancement and rewards outside combat."
+    ],
+    [
+      "GAP-13",
+      "Interface architecture",
+      "Consistent UI, collections, skill trees, inventory, accessibility."
+    ],
+    [
+      "GAP-14",
+      "Audio identity",
+      "Music, ambience, creature sounds and combat cues."
+    ],
+    [
+      "GAP-15",
+      "Asset quality",
+      "Visual fidelity, valid geometry, rigs, animation and budgets."
+    ],
+    [
+      "GAP-16",
+      "Multiplayer integrity",
+      "Authoritative transactions, replay protection, moderation."
+    ],
+    [
+      "GAP-17",
+      "Content authoring",
+      "Consistent processes for spells, creatures, quests, locations and cultures."
+    ],
+    [
+      "GAP-18",
+      "Recovery and rollback",
+      "Preserve player data and safe recovery."
+    ],
+    [
+      "GAP-19",
+      "Localization",
+      "Expandable text, terminology and translation."
+    ],
+    [
+      "GAP-20",
+      "Operational sustainability",
+      "Explicit compute, storage, hosting and maintenance limits."
+    ]
+  ],
+  "rules": [
+    [
+      "CX-01",
+      "Modularity does not automatically require executable plugins."
+    ],
+    [
+      "CX-02",
+      "One primary engine rather than concurrent engine implementations."
+    ],
+    [
+      "CX-03",
+      "One initial playable combat plugin."
+    ],
+    [
+      "CX-04",
+      "Shared capability definitions rather than hardcoding every interaction."
+    ],
+    [
+      "CX-05",
+      "Prefer authored content before large procedural generation."
+    ],
+    [
+      "CX-06",
+      "Detailed nearby simulation, appropriately reduced distant fidelity."
+    ],
+    [
+      "CX-07",
+      "Avoid mandatory survival mechanics that distract from chosen lifestyles."
+    ],
+    [
+      "CX-08",
+      "Establish practical gameplay value before expanding infrastructure."
+    ],
+    [
+      "CX-09",
+      "Bounded vertical slice before multiple continents."
+    ],
+    [
+      "CX-10",
+      "Expand only after the preceding foundation is stable and independently testable."
+    ]
+  ],
+  "holds": [
+    [
+      "HOLD-01",
+      "Engine and primary programming languages."
+    ],
+    [
+      "HOLD-02",
+      "Old-game reuse versus reconstruction; latest owner direction selects a new-game approach, detailed reuse/transition still open. Preserve original frozen wording and later decision history."
+    ],
+    [
+      "HOLD-03",
+      "Intended audience and mature content rating."
+    ],
+    [
+      "HOLD-04",
+      "Exact player participation in fictional sapient captivity."
+    ],
+    [
+      "HOLD-05",
+      "Final combat timing, deck rules and numerical balance."
+    ],
+    [
+      "HOLD-06",
+      "Maximum creatures, entities and simultaneous players."
+    ],
+    [
+      "HOLD-07",
+      "Production hosting and sustainable capacity."
+    ],
+    [
+      "HOLD-08",
+      "Commercial model and distribution."
+    ],
+    [
+      "HOLD-09",
+      "Exact save migration and rollback contracts."
+    ],
+    [
+      "HOLD-10",
+      "First authorized implementation milestone/scope."
+    ]
+  ],
+  "flows": [
+    {
+      "domain": "MD-01",
+      "title": "Discover history",
+      "steps": [
+        "Read public lore",
+        "Inspect evidence",
+        "Compare accounts",
+        "Record discovery",
+        "Return to exploration"
+      ],
+      "boundary": "Discovered records only; canon distinct from personal outcomes",
+      "source": "01,10.2,10.5",
+      "journey": [
+        "L08",
+        "W03"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-02",
+      "title": "Explore a region",
+      "steps": [
+        "Choose destination",
+        "Check route and traversal capability",
+        "Travel",
+        "Discover location",
+        "Return or continue"
+      ],
+      "boundary": "Unavailable routes explain missing capability; no universal travel access",
+      "source": "03,15.01,15.11",
+      "journey": [
+        "T02",
+        "W01",
+        "W06"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-03",
+      "title": "Visit an institution",
+      "steps": [
+        "Inspect institution",
+        "Check membership or permissions",
+        "Choose service",
+        "Accept or decline",
+        "Return"
+      ],
+      "boundary": "Culture and affiliation never restrict foundational affinity by race",
+      "source": "09.1,15.13,15.16",
+      "journey": [
+        "W02",
+        "W05"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-04",
+      "title": "Develop an individual",
+      "steps": [
+        "Inspect character",
+        "Select origin or skill",
+        "Check eligibility",
+        "Learn or customize",
+        "Review active build"
+      ],
+      "boundary": "Persistent learning separated from equipped abilities; origins are not permanent classes",
+      "source": "02,04.4,07.1–07.3",
+      "journey": [
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "T07"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-05",
+      "title": "Learn and equip magic",
+      "steps": [
+        "Choose discipline",
+        "Discover knowledge",
+        "Meet mastery requirements",
+        "Learn ability",
+        "Check loadout compatibility",
+        "Equip or defer"
+      ],
+      "boundary": "Ten base affinities; at most two equipped; fusion earned separately and FQ-001 gated",
+      "source": "04.3,04.9,04.10,05.1–05.6",
+      "journey": [
+        "C03",
+        "T04",
+        "W05",
+        "B02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-06",
+      "title": "Encounter a creature",
+      "steps": [
+        "Observe",
+        "Approach or retreat",
+        "Check species and acquisition eligibility",
+        "Attempt interaction or eligible acquisition",
+        "Resolve result",
+        "Inspect individual or leave"
+      ],
+      "boundary": "Identity, autonomy and relationship distinct; no Sovereign ownership; exact capture mechanics open",
+      "source": "04.5,04.6,06.1–06.8",
+      "journey": [
+        "T09",
+        "W06",
+        "B02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-07",
+      "title": "Interact with environment",
+      "steps": [
+        "Observe habitat or weather",
+        "Inspect compatible action",
+        "Apply bounded interaction",
+        "Evaluate response",
+        "Recover or continue"
+      ],
+      "boundary": "Ecology and populations bounded; no infinite extraction or reaction chains",
+      "source": "06.9,15.03,15.08",
+      "journey": [
+        "T04",
+        "W06",
+        "W08"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-08",
+      "title": "Buy, sell or craft",
+      "steps": [
+        "Inspect goods or recipe",
+        "Check eligibility, materials and cost",
+        "Confirm transaction",
+        "Settle once",
+        "Inspect result or cancel"
+      ],
+      "boundary": "Florins and eligible inventory; failed settlement preserves valid state; pricing and rules open",
+      "source": "07.5,09.6,09.7,09.9,15.09",
+      "journey": [
+        "W04",
+        "T06"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-09",
+      "title": "Interact with an inhabitant",
+      "steps": [
+        "Meet individual",
+        "Inspect available social actions",
+        "Check consent and local rules",
+        "Choose interaction",
+        "Record outcome or decline"
+      ],
+      "boundary": "Voluntary relationships distinct from coercion; mature-content mechanics held; no actual player ownership",
+      "source": "09.2–09.5,15.12,15.14",
+      "journey": [
+        "T09",
+        "W02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-10",
+      "title": "Resolve an encounter",
+      "steps": [
+        "Enter eligible encounter",
+        "Draw and plan",
+        "Reserve compatible abilities",
+        "Execute ten-second live interval",
+        "Check encounter outcome",
+        "Repeat or settle/recover"
+      ],
+      "boundary": "Initial tactical interval experiment; one active plugin; pause, expiry, resource costs and fairness unresolved",
+      "source": "04,04.1–04.22",
+      "journey": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-11",
+      "title": "Accept and resolve a mission",
+      "steps": [
+        "Inspect offer",
+        "Accept, postpone or decline",
+        "Choose compatible approach",
+        "Resolve objective",
+        "Settle or recover",
+        "Return to journal"
+      ],
+      "boundary": "No forced rare companion or secondary affinity; authored canon and outcomes separate",
+      "source": "10.6,15.04,15.07",
+      "journey": [
+        "M01",
+        "M02",
+        "M03",
+        "W03"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-12",
+      "title": "Customize home or equipment",
+      "steps": [
+        "Inspect owned property or item",
+        "Choose customization",
+        "Check fit, materials and permission",
+        "Preview",
+        "Apply or cancel",
+        "Save validated result"
+      ],
+      "boundary": "Starter home access; optional decoration; separate permanent world and temporary battle state",
+      "source": "07.4,09.8,15.05,15.10",
+      "journey": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "T06"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-13",
+      "title": "Join shared activity",
+      "steps": [
+        "Inspect eligible social or encounter format",
+        "Check participation rules",
+        "Join or decline",
+        "Play",
+        "Resolve or reconnect",
+        "Return"
+      ],
+      "boundary": "Consent-based PvP; authoritative online state; capacity and reward rules require qualification",
+      "source": "08.1–08.7,15.17",
+      "journey": [
+        "W01",
+        "B01",
+        "R02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-14",
+      "title": "Continue personal development",
+      "steps": [
+        "Inspect journal or mastery",
+        "Choose personal goal",
+        "Practice or explore",
+        "Earn progress",
+        "Review achievements",
+        "Recover or continue"
+      ],
+      "boundary": "Horizontal mastery, recoverable adversity and personal history; no compulsory permanent death",
+      "source": "07.6,15.15,15.18,15.20",
+      "journey": [
+        "T07",
+        "W05",
+        "W07"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-15",
+      "title": "Configure experience",
+      "steps": [
+        "Open settings",
+        "Select category",
+        "Preview compatible preference",
+        "Apply or revert",
+        "Return to invoking screen"
+      ],
+      "boundary": "Engine undecided; anatomy-aware visuals, accessible controls and competitive fairness",
+      "source": "11.1–11.6,12.1–12.6",
+      "journey": [
+        "L07",
+        "L07A",
+        "L07B",
+        "L07C",
+        "L07D",
+        "L07E",
+        "R02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    },
+    {
+      "domain": "MD-16",
+      "title": "Manage session or content",
+      "steps": [
+        "Inspect version or save",
+        "Check compatibility",
+        "Choose authorized action",
+        "Confirm or cancel",
+        "Verify readback",
+        "Recover or exit"
+      ],
+      "boundary": "No silent save migration; executable mods, deployment and release not authorized",
+      "source": "12.7,13.1–13.6,14.1–14.6,15.19",
+      "journey": [
+        "L06",
+        "L10",
+        "L11",
+        "C08",
+        "R01",
+        "R02"
+      ],
+      "status": "Proposed flow — mechanics not implemented"
+    }
+  ],
+  "opening": {
+    "nodes": [
+      {
+        "id": "L01",
+        "title": "Launch & initialize",
+        "phase": "launch",
+        "actions": [
+          "Check version and resources",
+          "Read connection availability",
+          "Retry initialization"
+        ],
+        "edges": [
+          {
+            "to": "L02",
+            "type": "mandatory"
+          },
+          {
+            "to": "L03",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Application launched",
+        "exit": "Resources ready or recovery shown",
+        "save": "Do not mutate saves during startup.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L02",
+        "title": "Title screen",
+        "phase": "launch",
+        "actions": [
+          "Press Space / Enter",
+          "Click Continue",
+          "Controller confirm"
+        ],
+        "edges": [
+          {
+            "to": "L04",
+            "type": "mandatory"
+          },
+          {
+            "to": "L03",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Initialization ready",
+        "exit": "Continue acknowledged",
+        "save": "Read existing preferences only.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "L03",
+        "title": "Initialization recovery",
+        "phase": "launch",
+        "actions": [
+          "Retry",
+          "Use safe display settings",
+          "Review connection",
+          "Exit"
+        ],
+        "edges": [
+          {
+            "to": "L01",
+            "type": "recovery"
+          },
+          {
+            "to": "L02",
+            "type": "recovery"
+          },
+          {
+            "to": "L12",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Startup/connection failure",
+        "exit": "Ready or intentional exit",
+        "save": "Do not overwrite player data.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L04",
+        "title": "Main menu",
+        "phase": "launch",
+        "actions": [
+          "Play",
+          "Change Logs",
+          "Settings",
+          "Storyline",
+          "Help / Credits",
+          "Exit"
+        ],
+        "edges": [
+          {
+            "to": "L05",
+            "type": "mandatory"
+          },
+          {
+            "to": "L06",
+            "type": "optional"
+          },
+          {
+            "to": "L07",
+            "type": "optional"
+          },
+          {
+            "to": "L08",
+            "type": "optional"
+          },
+          {
+            "to": "L09",
+            "type": "optional"
+          },
+          {
+            "to": "L12",
+            "type": "optional"
+          }
+        ],
+        "entry": "Title continued",
+        "exit": "Open selected destination",
+        "save": "No gameplay writes.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "L05",
+        "title": "Play / save hub",
+        "phase": "launch",
+        "actions": [
+          "New Save",
+          "Load Save",
+          "Continue (if valid)",
+          "Manage saves"
+        ],
+        "edges": [
+          {
+            "to": "C01",
+            "type": "recommended"
+          },
+          {
+            "to": "L10",
+            "type": "returning"
+          },
+          {
+            "to": "L11",
+            "type": "optional"
+          },
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Play selected",
+        "exit": "Select creation or validated saved record",
+        "save": "Read metadata; no auto-overwrite.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "L06",
+        "title": "Change Logs",
+        "phase": "launch",
+        "actions": [
+          "Current and previous versions",
+          "Filter features, fixes, balance, content, known issues",
+          "Search updates",
+          "View source / unknown stats"
+        ],
+        "edges": [
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Change Logs selected",
+        "exit": "Back to menu",
+        "save": "Read-only verified history; no fabricated data.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "L07",
+        "title": "Settings hub",
+        "phase": "launch",
+        "actions": [
+          "Browse categories",
+          "Apply presets",
+          "Reset category",
+          "Reset all with confirmation"
+        ],
+        "edges": [
+          {
+            "to": "L07A",
+            "type": "optional"
+          },
+          {
+            "to": "L07B",
+            "type": "optional"
+          },
+          {
+            "to": "L07C",
+            "type": "optional"
+          },
+          {
+            "to": "L07D",
+            "type": "optional"
+          },
+          {
+            "to": "L07E",
+            "type": "optional"
+          },
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings selected",
+        "exit": "Apply, discard or return",
+        "save": "Save preferences separately from character state.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "L07A",
+        "title": "Gameplay & interface",
+        "phase": "launch",
+        "actions": [
+          "General gameplay",
+          "Camera",
+          "Interface scale",
+          "Notifications",
+          "Language",
+          "Apply / discard / reset"
+        ],
+        "edges": [
+          {
+            "to": "L07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings category selected",
+        "exit": "Return to hub",
+        "save": "Apply only validated preferences.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L07B",
+        "title": "Input & tactical controls",
+        "phase": "launch",
+        "actions": [
+          "Keyboard/mouse",
+          "Controller",
+          "Keybindings",
+          "Combat controls",
+          "Tactical planning",
+          "Creature commands",
+          "Apply / discard / reset"
+        ],
+        "edges": [
+          {
+            "to": "L07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings category selected",
+        "exit": "Return to hub",
+        "save": "Apply only validated preferences.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L07C",
+        "title": "Graphics & performance",
+        "phase": "launch",
+        "actions": [
+          "Graphics",
+          "Display",
+          "Performance",
+          "Preset",
+          "Confirm display or revert",
+          "Apply / discard / reset"
+        ],
+        "edges": [
+          {
+            "to": "L07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings category selected",
+        "exit": "Return to hub",
+        "save": "Apply only validated preferences.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L07D",
+        "title": "Audio & accessibility",
+        "phase": "launch",
+        "actions": [
+          "Master/music/effects/voice",
+          "Captions",
+          "Reduced motion",
+          "Contrast and color cues",
+          "Assist settings",
+          "Apply / discard / reset"
+        ],
+        "edges": [
+          {
+            "to": "L07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings category selected",
+        "exit": "Return to hub",
+        "save": "Apply only validated preferences.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L07E",
+        "title": "Privacy, multiplayer & saves",
+        "phase": "launch",
+        "actions": [
+          "Privacy",
+          "Multiplayer preferences",
+          "Save preferences",
+          "Solo vs competitive rules",
+          "Apply / discard / reset"
+        ],
+        "edges": [
+          {
+            "to": "L07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settings category selected",
+        "exit": "Return to hub",
+        "save": "Apply only validated preferences.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L08",
+        "title": "Storyline / codex",
+        "phase": "launch",
+        "actions": [
+          "Public premise",
+          "Timeline",
+          "Discovered chapters",
+          "Character / civilization references",
+          "Hide undiscovered entries"
+        ],
+        "edges": [
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Storyline selected",
+        "exit": "Back to menu",
+        "save": "Read only unlocked lore flags.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L09",
+        "title": "Help, credits & access",
+        "phase": "launch",
+        "actions": [
+          "Controls reference",
+          "Tutorial replay information",
+          "Credits",
+          "Accessibility shortcut",
+          "Connection/account if supported"
+        ],
+        "edges": [
+          {
+            "to": "L07D",
+            "type": "optional"
+          },
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Help opened",
+        "exit": "Return or open accessibility",
+        "save": "Preferences only.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L10",
+        "title": "Load / character records",
+        "phase": "launch",
+        "actions": [
+          "Select character preview",
+          "Inspect name, race, affinity, origin, progress, region, last played",
+          "Load"
+        ],
+        "edges": [
+          {
+            "to": "R01",
+            "type": "returning"
+          },
+          {
+            "to": "L11",
+            "type": "recovery"
+          },
+          {
+            "to": "L05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Existing record selected",
+        "exit": "Valid record routed to saved location",
+        "save": "No duplicate authority; validate before activation.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L11",
+        "title": "Save management & recovery",
+        "phase": "launch",
+        "actions": [
+          "Inspect compatibility",
+          "Recover backup if supported",
+          "Confirm delete",
+          "Cancel / retry"
+        ],
+        "edges": [
+          {
+            "to": "L10",
+            "type": "returning"
+          },
+          {
+            "to": "L05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Manage or invalid save",
+        "exit": "Safe record selected or return",
+        "save": "Never overwrite invalid record; confirm destructive actions.",
+        "status": "Proposed"
+      },
+      {
+        "id": "L12",
+        "title": "Exit confirmation",
+        "phase": "launch",
+        "actions": [
+          "Cancel",
+          "Confirm exit"
+        ],
+        "edges": [
+          {
+            "to": "L04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Exit requested",
+        "exit": "Application exits or cancel",
+        "save": "Warn about unsaved changes if relevant.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C01",
+        "title": "Choose race",
+        "phase": "create",
+        "actions": [
+          "Preview race",
+          "Read capabilities",
+          "Rotate / zoom",
+          "Select",
+          "Back"
+        ],
+        "edges": [
+          {
+            "to": "C02",
+            "type": "mandatory"
+          },
+          {
+            "to": "L05",
+            "type": "optional"
+          }
+        ],
+        "entry": "New Save",
+        "exit": "Race selected",
+        "save": "Draft only; no character record yet.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C02",
+        "title": "Origin & lifestyle",
+        "phase": "create",
+        "actions": [
+          "Compare nine proposed origins",
+          "Choose starting context",
+          "Back"
+        ],
+        "edges": [
+          {
+            "to": "C03",
+            "type": "mandatory"
+          },
+          {
+            "to": "C01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Race selected",
+        "exit": "Origin chosen",
+        "save": "Preserve draft only.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C03",
+        "title": "Primary elemental affinity",
+        "phase": "create",
+        "actions": [
+          "Compare ten elements",
+          "Preview practical identity",
+          "Select one",
+          "Back"
+        ],
+        "edges": [
+          {
+            "to": "C04",
+            "type": "mandatory"
+          },
+          {
+            "to": "C02",
+            "type": "optional"
+          }
+        ],
+        "entry": "Origin chosen",
+        "exit": "One primary selected",
+        "save": "Draft one primary; additional learning later, max two equipped.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "C04",
+        "title": "Anatomy & appearance",
+        "phase": "create",
+        "actions": [
+          "Body/height/proportions",
+          "Face/eyes/brows/nose/mouth/ears",
+          "Skin/hair/colors/facial hair",
+          "Markings/scars/tattoos",
+          "Species features",
+          "Voice",
+          "Rotate/zoom/lighting",
+          "Presets/randomize/undo/redo/reset"
+        ],
+        "edges": [
+          {
+            "to": "C05",
+            "type": "mandatory"
+          },
+          {
+            "to": "C03",
+            "type": "optional"
+          }
+        ],
+        "entry": "Affinity selected",
+        "exit": "Appearance reviewed",
+        "save": "Preserve draft and undo history.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C05",
+        "title": "Starting outfit",
+        "phase": "create",
+        "actions": [
+          "Clothing",
+          "Accessories",
+          "Footwear",
+          "Colors",
+          "Patterns",
+          "Materials",
+          "Preview origin-appropriate outfit"
+        ],
+        "edges": [
+          {
+            "to": "C06",
+            "type": "mandatory"
+          },
+          {
+            "to": "C04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Appearance reviewed",
+        "exit": "Outfit selected",
+        "save": "Draft appearance only; no unearned items.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C06",
+        "title": "Name & identity",
+        "phase": "create",
+        "actions": [
+          "Enter name",
+          "Optional background",
+          "Presentation preferences",
+          "Review origin & primary affinity"
+        ],
+        "edges": [
+          {
+            "to": "C07",
+            "type": "mandatory"
+          },
+          {
+            "to": "C05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Outfit selected",
+        "exit": "Valid identity",
+        "save": "Draft only; do not leak background or real identity.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C07",
+        "title": "Final character review",
+        "phase": "create",
+        "actions": [
+          "Inspect all choices",
+          "Edit earlier stage",
+          "Enter AlderVale"
+        ],
+        "edges": [
+          {
+            "to": "C01",
+            "type": "optional"
+          },
+          {
+            "to": "C02",
+            "type": "optional"
+          },
+          {
+            "to": "C03",
+            "type": "optional"
+          },
+          {
+            "to": "C04",
+            "type": "optional"
+          },
+          {
+            "to": "C05",
+            "type": "optional"
+          },
+          {
+            "to": "C06",
+            "type": "optional"
+          },
+          {
+            "to": "C08",
+            "type": "mandatory"
+          }
+        ],
+        "entry": "Valid identity and selections",
+        "exit": "Confirm creation",
+        "save": "Atomic creation; retry safe and no duplicates.",
+        "status": "Proposed"
+      },
+      {
+        "id": "C08",
+        "title": "Enter world / create record",
+        "phase": "create",
+        "actions": [
+          "Enter world",
+          "Retry failed save",
+          "Return to review"
+        ],
+        "edges": [
+          {
+            "to": "T01",
+            "type": "mandatory"
+          },
+          {
+            "to": "C07",
+            "type": "recovery"
+          },
+          {
+            "to": "L05",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Final review accepted",
+        "exit": "Spawn confirmed and record valid",
+        "save": "Commit exactly once; store tutorial flags separately.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T01",
+        "title": "Arrival & orientation",
+        "phase": "tutorial",
+        "actions": [
+          "Meet guide or read local prompt",
+          "Adjust controls",
+          "Start or defer modules"
+        ],
+        "edges": [
+          {
+            "to": "T02",
+            "type": "recommended"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          }
+        ],
+        "entry": "New record spawned",
+        "exit": "Orientation acknowledged",
+        "save": "Checkpoint arrival; no compulsory exam.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T02",
+        "title": "Movement & interaction",
+        "phase": "tutorial",
+        "actions": [
+          "Move/look/run",
+          "Talk/interact",
+          "Read objective marker",
+          "Practice again"
+        ],
+        "edges": [
+          {
+            "to": "T03",
+            "type": "recommended"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Arrival",
+        "exit": "Basic navigation practiced or deferred",
+        "save": "Checkpoint completed modules.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T03",
+        "title": "Character & inventory",
+        "phase": "tutorial",
+        "actions": [
+          "Open inventory",
+          "Inspect character",
+          "Equip starter item",
+          "Read skills",
+          "Track a quest",
+          "Learn save/recovery"
+        ],
+        "edges": [
+          {
+            "to": "T04",
+            "type": "recommended"
+          },
+          {
+            "to": "T06",
+            "type": "optional"
+          },
+          {
+            "to": "T07",
+            "type": "optional"
+          },
+          {
+            "to": "T08",
+            "type": "optional"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Movement module available",
+        "exit": "Core panels introduced or deferred",
+        "save": "Record module completion; grant item once.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T04",
+        "title": "Element practice",
+        "phase": "tutorial",
+        "actions": [
+          "Inspect elemental identity",
+          "Practice controlled ability",
+          "Try environment interaction",
+          "Retry or defer"
+        ],
+        "edges": [
+          {
+            "to": "T09",
+            "type": "recommended"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Primary affinity selected",
+        "exit": "Practice recorded or deferred",
+        "save": "Checkpoint practice; no fusion unlock.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T09",
+        "title": "Origin activity",
+        "phase": "tutorial",
+        "actions": [
+          "Meet relevant NPC",
+          "Complete short practical task",
+          "Choose help / defer"
+        ],
+        "edges": [
+          {
+            "to": "T10",
+            "type": "recommended"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          }
+        ],
+        "entry": "Element practice available",
+        "exit": "Origin introduction done or deferred",
+        "save": "Save progress and relationship flags once.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T10",
+        "title": "Readiness recap",
+        "phase": "tutorial",
+        "actions": [
+          "Review skills and objective",
+          "Practice again",
+          "Proceed to battle",
+          "Explore instead"
+        ],
+        "edges": [
+          {
+            "to": "B01",
+            "type": "recommended"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Intro modules offered",
+        "exit": "Proceed, replay or defer",
+        "save": "Save tutorial checklist.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T05",
+        "title": "Tutorial help / replay / defer",
+        "phase": "tutorial",
+        "actions": [
+          "Replay module",
+          "Show controls",
+          "Skip module",
+          "Return to journey",
+          "Explore"
+        ],
+        "edges": [
+          {
+            "to": "T02",
+            "type": "optional"
+          },
+          {
+            "to": "T03",
+            "type": "optional"
+          },
+          {
+            "to": "T04",
+            "type": "optional"
+          },
+          {
+            "to": "T09",
+            "type": "optional"
+          },
+          {
+            "to": "T10",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Help, replay or defer selected",
+        "exit": "Return or explore",
+        "save": "Record defer separately from completion.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T06",
+        "title": "Inventory & equipment overlay",
+        "phase": "tutorial",
+        "actions": [
+          "Inspect items",
+          "Equip compatible gear",
+          "Sort/filter",
+          "Close"
+        ],
+        "edges": [
+          {
+            "to": "T03",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Panel opened from teaching or world",
+        "exit": "Close to previous safe context",
+        "save": "Only explicit state changes persist.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T07",
+        "title": "Character & skill overlay",
+        "phase": "tutorial",
+        "actions": [
+          "Inspect identity",
+          "Read learned skills",
+          "Review affinity",
+          "Close"
+        ],
+        "edges": [
+          {
+            "to": "T03",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Panel opened from teaching or world",
+        "exit": "Close to previous safe context",
+        "save": "Only explicit state changes persist.",
+        "status": "Proposed"
+      },
+      {
+        "id": "T08",
+        "title": "Quest journal & map overlay",
+        "phase": "tutorial",
+        "actions": [
+          "Track / untrack",
+          "Review objective",
+          "Read map",
+          "Close"
+        ],
+        "edges": [
+          {
+            "to": "T03",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Panel opened from teaching or world",
+        "exit": "Close to previous safe context",
+        "save": "Only explicit state changes persist.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B01",
+        "title": "Encounter entry",
+        "phase": "combat",
+        "actions": [
+          "Inspect encounter",
+          "Choose enter",
+          "Choose defer",
+          "Review help"
+        ],
+        "edges": [
+          {
+            "to": "B02",
+            "type": "recommended"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Readiness or independent return",
+        "exit": "Start encounter or leave",
+        "save": "Checkpoint before encounter; no reward yet.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B02",
+        "title": "Tactical planning pause",
+        "phase": "combat",
+        "actions": [
+          "Inspect battlefield",
+          "Draw available cards",
+          "Assign abilities",
+          "Assign eligible creature action / no creature",
+          "Choose target",
+          "Begin interval"
+        ],
+        "edges": [
+          {
+            "to": "B03",
+            "type": "mandatory"
+          },
+          {
+            "to": "B05",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Encounter started / previous interval ended",
+        "exit": "Valid plan or explicit pass",
+        "save": "No durable reward during encounter.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B03",
+        "title": "Live interval · 10 s experiment",
+        "phase": "combat",
+        "actions": [
+          "Move",
+          "Execute prepared actions",
+          "Read telegraphs",
+          "Observe interval timer"
+        ],
+        "edges": [
+          {
+            "to": "B02",
+            "type": "mandatory"
+          },
+          {
+            "to": "B04",
+            "type": "recommended"
+          },
+          {
+            "to": "B05",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Valid tactical plan or pass",
+        "exit": "Interval expires or encounter resolves",
+        "save": "No local editable online state.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B04",
+        "title": "Victory & progression",
+        "phase": "combat",
+        "actions": [
+          "Inspect rewards",
+          "Claim / acknowledge",
+          "Return to world"
+        ],
+        "edges": [
+          {
+            "to": "B06",
+            "type": "recommended"
+          },
+          {
+            "to": "H01",
+            "type": "recommended"
+          }
+        ],
+        "entry": "Encounter victory",
+        "exit": "Rewards settled or recoverable pending state",
+        "save": "Idempotent settlement; verify before displaying success.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B05",
+        "title": "Defeat / retreat / recovery",
+        "phase": "combat",
+        "actions": [
+          "Retry encounter",
+          "Review tactical help",
+          "Recover at safe location",
+          "Continue without battle"
+        ],
+        "edges": [
+          {
+            "to": "B01",
+            "type": "recovery"
+          },
+          {
+            "to": "B02",
+            "type": "recovery"
+          },
+          {
+            "to": "H01",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Defeat, disconnect or retreat",
+        "exit": "Recovered or retry chosen",
+        "save": "No false win or duplicated payout; save safe checkpoint.",
+        "status": "Proposed"
+      },
+      {
+        "id": "B06",
+        "title": "Optional tactical challenge",
+        "phase": "combat",
+        "actions": [
+          "Accept follow-up",
+          "Try alternate tactic",
+          "Skip / continue"
+        ],
+        "edges": [
+          {
+            "to": "B02",
+            "type": "optional"
+          },
+          {
+            "to": "H01",
+            "type": "recommended"
+          }
+        ],
+        "entry": "First battle resolved",
+        "exit": "Challenge done or skipped",
+        "save": "Track distinct encounter reward identity.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H01",
+        "title": "Starter home entitlement",
+        "phase": "home",
+        "actions": [
+          "Inspect entitlement",
+          "Choose home",
+          "Defer decorating / selection"
+        ],
+        "edges": [
+          {
+            "to": "H02",
+            "type": "recommended"
+          },
+          {
+            "to": "M01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Battle resolved/deferred or world return",
+        "exit": "Housing offered; entitlement retained",
+        "save": "Record entitlement once; home ownership only after valid claim.",
+        "status": "Owner direction"
+      },
+      {
+        "id": "H02",
+        "title": "Region & district",
+        "phase": "home",
+        "actions": [
+          "Compare eligible regions",
+          "Select district",
+          "Review location",
+          "Back"
+        ],
+        "edges": [
+          {
+            "to": "H03",
+            "type": "recommended"
+          },
+          {
+            "to": "H01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Starter entitlement",
+        "exit": "Eligible district selected",
+        "save": "Draft selection only.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H03",
+        "title": "Starter home designs",
+        "phase": "home",
+        "actions": [
+          "Preview layouts",
+          "Compare regional style",
+          "Confirm claim",
+          "Back"
+        ],
+        "edges": [
+          {
+            "to": "H04",
+            "type": "recommended"
+          },
+          {
+            "to": "H05",
+            "type": "optional"
+          },
+          {
+            "to": "H06",
+            "type": "optional"
+          },
+          {
+            "to": "H02",
+            "type": "optional"
+          }
+        ],
+        "entry": "Eligible district selected",
+        "exit": "Claim confirmed",
+        "save": "Atomic entitlement consumption; no duplicate property.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H04",
+        "title": "Exterior customization",
+        "phase": "home",
+        "actions": [
+          "Materials/wall colors",
+          "Roof styles/colors",
+          "Doors/windows",
+          "Decorations/garden",
+          "Lighting/pathways",
+          "Regional variations",
+          "Future expansion"
+        ],
+        "edges": [
+          {
+            "to": "H05",
+            "type": "recommended"
+          },
+          {
+            "to": "H06",
+            "type": "optional"
+          },
+          {
+            "to": "H03",
+            "type": "optional"
+          }
+        ],
+        "entry": "Claimed home",
+        "exit": "Save draft or skip",
+        "save": "Validate ownership and unlocked options.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H05",
+        "title": "Interior customization",
+        "phase": "home",
+        "actions": [
+          "Furniture placement",
+          "Beds/storage/tables/seating",
+          "Lighting/floor/walls",
+          "Decor/shelves/collections",
+          "Creature spaces",
+          "Magic equipment/crafting/research (later)"
+        ],
+        "edges": [
+          {
+            "to": "H06",
+            "type": "recommended"
+          },
+          {
+            "to": "H04",
+            "type": "optional"
+          }
+        ],
+        "entry": "Claimed home",
+        "exit": "Save or skip",
+        "save": "Validate placement, inventory and access.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H06",
+        "title": "Home functions / base",
+        "phase": "home",
+        "actions": [
+          "Change clothing",
+          "Organize gear/storage",
+          "Rest/recover",
+          "Manage character",
+          "Manual save if supported",
+          "Decorate later"
+        ],
+        "edges": [
+          {
+            "to": "M01",
+            "type": "recommended"
+          },
+          {
+            "to": "H04",
+            "type": "optional"
+          },
+          {
+            "to": "H05",
+            "type": "optional"
+          },
+          {
+            "to": "H07",
+            "type": "optional"
+          }
+        ],
+        "entry": "Home claimed or visit",
+        "exit": "Leave for mission or keep customizing",
+        "save": "Checkpoint home and unlocked functions; online authoritative.",
+        "status": "Proposed"
+      },
+      {
+        "id": "H07",
+        "title": "Future property management",
+        "phase": "home",
+        "actions": [
+          "Inspect future eligibility",
+          "Review relocation",
+          "Return"
+        ],
+        "edges": [
+          {
+            "to": "H06",
+            "type": "optional"
+          }
+        ],
+        "entry": "Home functions",
+        "exit": "Return",
+        "save": "No actual purchase in planning.",
+        "status": "Unresolved"
+      },
+      {
+        "id": "M01",
+        "title": "First mission offer",
+        "phase": "mission",
+        "actions": [
+          "Read offer",
+          "Choose approach",
+          "Accept",
+          "Postpone"
+        ],
+        "edges": [
+          {
+            "to": "M02",
+            "type": "recommended"
+          },
+          {
+            "to": "M03",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Home introduction or deferred route",
+        "exit": "Mission accepted or postponed",
+        "save": "Record offered/accepted/deferred distinctly.",
+        "status": "Proposed"
+      },
+      {
+        "id": "M02",
+        "title": "Accept & track",
+        "phase": "mission",
+        "actions": [
+          "Track mission",
+          "Read route and alternatives",
+          "Untrack / postpone"
+        ],
+        "edges": [
+          {
+            "to": "W02",
+            "type": "recommended"
+          },
+          {
+            "to": "W03",
+            "type": "optional"
+          },
+          {
+            "to": "M03",
+            "type": "optional"
+          }
+        ],
+        "entry": "Offer accepted",
+        "exit": "Objective visible or untracked",
+        "save": "Persist quest status; no reward until completion.",
+        "status": "Proposed"
+      },
+      {
+        "id": "M03",
+        "title": "Postpone / resume",
+        "phase": "mission",
+        "actions": [
+          "Resume offer",
+          "Track objective",
+          "Explore"
+        ],
+        "edges": [
+          {
+            "to": "M01",
+            "type": "optional"
+          },
+          {
+            "to": "M02",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Mission deferred or abandoned",
+        "exit": "Resume or explore",
+        "save": "Persist deferred state and no duplicate grants.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W01",
+        "title": "Independent exploration hub",
+        "phase": "world",
+        "actions": [
+          "Explore settlement",
+          "Resume tutorial",
+          "Resume battle",
+          "Visit home",
+          "Resume mission",
+          "Open journal",
+          "Pause"
+        ],
+        "edges": [
+          {
+            "to": "W02",
+            "type": "recommended"
+          },
+          {
+            "to": "W03",
+            "type": "optional"
+          },
+          {
+            "to": "T05",
+            "type": "optional"
+          },
+          {
+            "to": "B01",
+            "type": "optional"
+          },
+          {
+            "to": "H01",
+            "type": "optional"
+          },
+          {
+            "to": "M01",
+            "type": "optional"
+          },
+          {
+            "to": "W04",
+            "type": "optional"
+          },
+          {
+            "to": "W05",
+            "type": "optional"
+          },
+          {
+            "to": "W06",
+            "type": "optional"
+          },
+          {
+            "to": "W07",
+            "type": "optional"
+          },
+          {
+            "to": "W08",
+            "type": "optional"
+          },
+          {
+            "to": "W09",
+            "type": "optional"
+          },
+          {
+            "to": "R02",
+            "type": "optional"
+          }
+        ],
+        "entry": "Player free to explore",
+        "exit": "Choose activity; loop continues",
+        "save": "Save safe world checkpoint.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W02",
+        "title": "Settlement & local contacts",
+        "phase": "world",
+        "actions": [
+          "Visit shop",
+          "Meet contact",
+          "Discover public local history",
+          "Follow mission",
+          "Explore"
+        ],
+        "edges": [
+          {
+            "to": "W03",
+            "type": "recommended"
+          },
+          {
+            "to": "W04",
+            "type": "optional"
+          },
+          {
+            "to": "W05",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Mission tracked or exploration",
+        "exit": "Local context understood",
+        "save": "Record discoveries only when earned.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W03",
+        "title": "First mission resolution",
+        "phase": "world",
+        "actions": [
+          "Choose approach",
+          "Gather information",
+          "Resolve objective",
+          "Receive appropriate progression"
+        ],
+        "edges": [
+          {
+            "to": "W06",
+            "type": "recommended"
+          },
+          {
+            "to": "W04",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Mission active",
+        "exit": "Outcome recorded or postponed",
+        "save": "Settle rewards once; persist outcome separately from shared canon.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W04",
+        "title": "Shops & professions",
+        "phase": "world",
+        "actions": [
+          "Browse goods",
+          "Inspect profession",
+          "Trade if available",
+          "Return"
+        ],
+        "edges": [
+          {
+            "to": "W01",
+            "type": "optional"
+          },
+          {
+            "to": "W03",
+            "type": "optional"
+          }
+        ],
+        "entry": "Settlement accessible",
+        "exit": "Return to exploration",
+        "save": "Authoritative exchange online; no local duplication.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W05",
+        "title": "Education & mastery",
+        "phase": "world",
+        "actions": [
+          "Visit institution",
+          "Review mastery",
+          "Learn eligible ability",
+          "Return"
+        ],
+        "edges": [
+          {
+            "to": "W01",
+            "type": "optional"
+          },
+          {
+            "to": "W06",
+            "type": "optional"
+          }
+        ],
+        "entry": "Institution available",
+        "exit": "Learn or defer",
+        "save": "Persist earned mastery; max two equipped affinities.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W06",
+        "title": "Wilderness & creatures",
+        "phase": "world",
+        "actions": [
+          "Observe wildlife",
+          "Gather clues",
+          "Interact if eligible",
+          "Explore or return"
+        ],
+        "edges": [
+          {
+            "to": "W07",
+            "type": "recommended"
+          },
+          {
+            "to": "W08",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Local introduction offered",
+        "exit": "Discovery or return",
+        "save": "Creature development and player development independent.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W07",
+        "title": "World opens / next chapter",
+        "phase": "world",
+        "actions": [
+          "Select story lead",
+          "Explore independently",
+          "Return home",
+          "Revisit learned modules"
+        ],
+        "edges": [
+          {
+            "to": "W01",
+            "type": "optional"
+          },
+          {
+            "to": "M03",
+            "type": "optional"
+          },
+          {
+            "to": "H06",
+            "type": "optional"
+          }
+        ],
+        "entry": "Recommended intro completed or player chooses",
+        "exit": "Continuous open play",
+        "save": "Persist quest/discovery flags; no ending implied.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W08",
+        "title": "Optional combat & secrets",
+        "phase": "world",
+        "actions": [
+          "Inspect optional encounter",
+          "Discover clue",
+          "Defer",
+          "Return"
+        ],
+        "edges": [
+          {
+            "to": "B01",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Opportunity discovered",
+        "exit": "Return or choose encounter",
+        "save": "Save earned discoveries, no spoilers.",
+        "status": "Proposed"
+      },
+      {
+        "id": "W09",
+        "title": "Home revisit & decoration",
+        "phase": "world",
+        "actions": [
+          "Visit claimed home",
+          "Decorate",
+          "Manage storage",
+          "Rest"
+        ],
+        "edges": [
+          {
+            "to": "H06",
+            "type": "optional"
+          },
+          {
+            "to": "W01",
+            "type": "optional"
+          },
+          {
+            "to": "H01",
+            "type": "optional"
+          }
+        ],
+        "entry": "Home entitlement",
+        "exit": "Return to world",
+        "save": "Persist valid home changes.",
+        "status": "Proposed"
+      },
+      {
+        "id": "R01",
+        "title": "Resume saved location",
+        "phase": "world",
+        "actions": [
+          "Validate saved context",
+          "Resume safe location",
+          "Open journal",
+          "Recover if invalid"
+        ],
+        "edges": [
+          {
+            "to": "W01",
+            "type": "returning"
+          },
+          {
+            "to": "R02",
+            "type": "returning"
+          },
+          {
+            "to": "L11",
+            "type": "recovery"
+          }
+        ],
+        "entry": "Valid existing save",
+        "exit": "Saved location or safe fallback",
+        "save": "Preserve progression and authoritative online state.",
+        "status": "Proposed"
+      },
+      {
+        "id": "R02",
+        "title": "Pause / save / return to title",
+        "phase": "world",
+        "actions": [
+          "Resume",
+          "Settings",
+          "Manual save if supported",
+          "Return to title / exit"
+        ],
+        "edges": [
+          {
+            "to": "W01",
+            "type": "returning"
+          },
+          {
+            "to": "L07",
+            "type": "optional"
+          },
+          {
+            "to": "L02",
+            "type": "returning"
+          },
+          {
+            "to": "L12",
+            "type": "optional"
+          }
+        ],
+        "entry": "Pause or exit requested",
+        "exit": "Resume or leave safely",
+        "save": "Local save only if supported; online checkpoint authoritative.",
+        "status": "Proposed"
+      }
+    ],
+    "phases": [
+      [
+        "launch",
+        "Launch & menu",
+        "Before play",
+        "0–?"
+      ],
+      [
+        "create",
+        "Character creation",
+        "Untimed",
+        "Untimed"
+      ],
+      [
+        "tutorial",
+        "Personalized tutorial",
+        "00–15 min",
+        "0–15"
+      ],
+      [
+        "combat",
+        "First encounters",
+        "15–22 min",
+        "15–22"
+      ],
+      [
+        "home",
+        "Starter home",
+        "22–29 min",
+        "22–29"
+      ],
+      [
+        "mission",
+        "First mission",
+        "29–30 min",
+        "29–30"
+      ],
+      [
+        "world",
+        "Wider world",
+        "30–120 min",
+        "30–120"
+      ]
+    ],
+    "races": [
+      [
+        "Human",
+        "human"
+      ],
+      [
+        "Stoneborn",
+        "stoneborn"
+      ],
+      [
+        "Dryad",
+        "dryad"
+      ],
+      [
+        "Beastfolk",
+        "beastfolk"
+      ],
+      [
+        "Tide Siren",
+        "tide_siren"
+      ],
+      [
+        "River Naiad",
+        "river_naiad"
+      ],
+      [
+        "Sky Avian",
+        "sky_avian"
+      ],
+      [
+        "Cloud Sylph",
+        "cloud_sylph"
+      ],
+      [
+        "Dwarf",
+        "dwarf"
+      ],
+      [
+        "High Elf",
+        "high_elf"
+      ],
+      [
+        "Dark Elf",
+        "dark_elf"
+      ],
+      [
+        "Draconic Kin",
+        "draconic_kin"
+      ],
+      [
+        "Astral Kin",
+        "astral_kin"
+      ]
+    ],
+    "elements": {
+      "Fire": "Controlled casting and heat management at a safe practice station.",
+      "Water": "Manipulate a small flow and adapt its direction.",
+      "Lightning": "Practice a controlled discharge on an insulated target.",
+      "Frost": "Control cooling and observe a safe material response.",
+      "Wind": "Direct an air current through a marked route.",
+      "Earth": "Shape a small protective structure or terrain feature.",
+      "Light": "Illuminate a marker and reveal an ordinary visual clue.",
+      "Dark": "Practice concealment or controlled shade in a safe space.",
+      "Metal": "Manipulate a practice metal object or inspect material response.",
+      "Plant": "Nurture a small growth and observe environmental response."
+    },
+    "origins": {
+      "Academy student": "Mentor-led orientation; a practice lesson and local contact.",
+      "Independent magical apprentice": "Meet a practitioner; learn through a small practical demonstration.",
+      "Explorer": "Navigate landmarks, identify a clue and report a discovery.",
+      "Creature enthusiast": "Observe an eligible beginner creature; ownership not required.",
+      "Artisan": "Inspect materials and tools; solve a small practical task.",
+      "Merchant": "Learn inventory, exchange concepts and regional services.",
+      "Scholar": "Read public history, inspect a clue and speak to a local expert.",
+      "Regional resident": "Meet a community contact and learn nearby services.",
+      "Adventurer": "Inspect a safe challenge, prepare equipment and choose a route."
+    }
+  },
+  "pins": {
+    "main": "cfee36b190a53863e91f277e41382c330f7239a9",
+    "template": "43ed003251003f7e4e1ded367aeb9fa59c62dd0c",
+    "bnai": "6a8be841910a2b957907dd969f6ff5c6420dafd1"
+  },
+  "limits": [
+    "New game; original game preserved; selective reuse still open.",
+    "EA-001: ten elements selectable; one primary at creation; maximum two equipped; mastery earned.",
+    "FQ-001: parent logic, distinct visuals, distinct purpose, counterplay; Rust, Sugar, Magnetism selected recipes only.",
+    "Pact: ten schools, shared knowledge and earned mastery, no exclusive element ownership or destruction of another civilization's ability to survive.",
+    "Maren/Avarn historical foundation preserved; voluntary independent covenants; no private reveals.",
+    "No engine, hosting, exact numerical balance or gameplay implementation authorized.",
+    "All 115 decisions preserved in planning register; not exhaustive action-level specification."
+  ]
+}

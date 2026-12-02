@@ -1,0 +1,3 @@
+# Adoption receipt context
+
+Owner scope: create separate adopter branch, install GameBlueprint, map approved design and opening experience. Worker: GameBlueprint adopter; host ChatGPT; model GPT-6.2; session unavailable; verified actor vixttha. Base main cfee36b190a53863e91f277e41382c330f7239a9; template 43ed003251003f7e4e1ded367aeb9fa59c62dd0c. Source: owner-approved design handoff and supplied First Journey HTML; only public-safe design records used. Register counts checked: 115, 16, 24, 15, 20, 10, 10. Dashboard static structure only; no browser or public runner result yet. No main changes, paid services, merge or release. Original game preserved.
