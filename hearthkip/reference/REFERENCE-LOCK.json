@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "AV-HEARTHKIP-REFERENCE-001",
+  "asset_name": "Hearthkip",
+  "status": "owner_locked",
+  "locked_date": "2026-12-03",
+  "source": {
+    "kind": "owner_supplied_original_image",
+    "format": "PNG",
+    "width_px": 1536,
+    "height_px": 1024,
+    "color_mode": "RGBA",
+    "size_bytes": 2461878,
+    "sha256": "a4075802bbc61f50f04aa15857bc6a30a5aa13f411aed8a406620c5c01f5e502"
+  },
+  "role": "Canonical multi-view visual reference for Hearthkip design and model qualification.",
+  "reference_coverage": [
+    "front",
+    "left_side",
+    "rear",
+    "right_side",
+    "three_quarter",
+    "top",
+    "underside",
+    "ear_thermal_membrane_detail",
+    "chest_marking_detail",
+    "eye_detail",
+    "paw_pad_detail",
+    "tail_detail",
+    "muzzle_detail",
+    "color_palette",
+    "scale_reference"
+  ],
+  "preservation": {
+    "immutable_original": true,
+    "overwrite_prohibited": true,
+    "retain_prior_artwork_and_model_outputs": true,
+    "future_revisions_must_be_additive": true
+  },
+  "generation_input": {
+    "is_single_image_model_input": false,
+    "instruction": "Use this sheet as the multi-view visual comparison authority. Do not substitute the full collage for the separately prepared 512x512 TripoSR input."
+  },
+  "scope": {
+    "reference_artwork_only": true,
+    "model_regeneration_authorized": false,
+    "game_integration_authorized": false,
+    "release_approval": false
+  }
+}
